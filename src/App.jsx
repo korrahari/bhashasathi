@@ -388,7 +388,7 @@ const response = await fetch(`${API_BASE_URL}/api/chat`, {
                     {msg.text}
                   </ReactMarkdown>
 
-                  {msg.role === "assistant" && language === "English" && (
+                  {msg.role === "assistant" && (
   <button
     type="button"
     className="speak-button"
@@ -433,7 +433,7 @@ const response = await fetch(`${API_BASE_URL}/api/chat`, {
               disabled={isLoading}
             />
 
-            {language === "English" && (
+            {true && (
   <button
     type="button"
     className="voice-button"
