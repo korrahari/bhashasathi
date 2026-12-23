@@ -8,14 +8,6 @@ const multer = require("multer");
 const { toFile } = require("groq-sdk");
 const schemes = require("../data/schemes");
 const { readStore, updateStore } = require("./store");
-const {
-  hashPassword,
-  verifyPassword,
-  signToken,
-  verifyToken,
-  constantTimeTextEqual,
-  authConfigured,
-} = require("./security");
 
 const app = express();
 app.set("trust proxy", 1);
@@ -130,11 +122,6 @@ const normalize = (value) =>
     .toLocaleLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
-const safeUser = (user) => {
-  if (!user) return null;
-  const { id, name, email, language, occupation, state, age, incomeRange, createdAt } = user;
-  return { id, name, email, language, occupation, state, age, incomeRange, createdAt };
-};
 function allSchemes(store) {
   return schemes
     .filter((scheme) => !store.archivedSchemes.includes(scheme.id))
@@ -154,93 +141,21 @@ function publicScheme(scheme) {
   delete visible.archived;
   return visible;
 }
-function validateScheme(input, id) {
-  if (!input || typeof input !== "object" || Array.isArray(input)) return "Send a scheme object.";
-  const name = String(input.name || "").trim();
-  const category = String(input.category || "").trim();
-  const officialWebsite = String(input.officialWebsite || "").trim();
-  if (!name || name.length > 180) return "Scheme name is required and must be under 180 characters.";
-  if (!category || category.length > 80) return "Choose a category under 80 characters.";
-  try {
-    const url = new URL(officialWebsite);
-    if (url.protocol !== "https:") return "Official scheme links must use HTTPS.";
-  } catch {
-    return "Enter a valid official HTTPS URL.";
-  }
-  const reviewStatus = input.reviewStatus === "verified" ? "verified" : "needs-review";
-  const lastVerified = typeof input.lastVerified === "string" ? input.lastVerified : "";
-  if (reviewStatus === "verified" && !/^\d{4}-\d{2}-\d{2}$/.test(lastVerified)) {
-    return "Add the source verification date before marking this scheme reviewed.";
-  }
-  const officialSources = Array.isArray(input.officialSources) && input.officialSources.length
-    ? input.officialSources
-    : [{ label: "Official scheme portal", url: officialWebsite }];
-  if (officialSources.some((source) => !source || typeof source.label !== "string" || typeof source.url !== "string" || !source.url.startsWith("https://"))) {
-    return "Each source needs a label and an HTTPS URL.";
-  }
-  const generatedId = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const schemeId = id || String(input.id || generatedId || `scheme-${crypto.randomUUID().slice(0, 8)}`);
-  if (!/^[a-z0-9][a-z0-9-]{1,119}$/i.test(schemeId)) return "Scheme ID may contain letters, numbers, and hyphens only.";
-  return {
-    ...input,
-    id: schemeId,
-    name,
-    category,
-    officialWebsite,
-    updatedAt: new Date().toISOString().slice(0, 10),
-    officialSources: officialSources.map((source) => ({ ...source, checkedOn: reviewStatus === "verified" ? lastVerified : source.checkedOn || null })),
-    lastVerified: reviewStatus === "verified" ? lastVerified : null,
-    reviewStatus,
-  };
-}
 
-async function requireAuth(req, res, next) {
-  const match = req.get("authorization")?.match(/^Bearer\s+(.+)$/i);
-  const claims = match ? verifyToken(match[1]) : null;
-  if (!claims || claims.role !== "user" || !claims.sub) {
-    return res.status(401).json({ success: false, message: "Sign in to continue." });
-  }
-  try {
-    const user = await readStore((store) => store.users.find((entry) => entry.id === claims.sub));
-    if (!user || user.tokenVersion !== claims.tv) {
-      return res.status(401).json({ success: false, message: "Your session has expired. Sign in again." });
-    }
-    req.user = user;
-    next();
-  } catch {
-    res.status(500).json({ success: false, message: "Unable to read your account." });
-  }
-}
-async function optionalAuth(req, _res, next) {
-  const match = req.get("authorization")?.match(/^Bearer\s+(.+)$/i);
-  const claims = match ? verifyToken(match[1]) : null;
-  if (claims?.role === "user") {
-    try {
-      req.authUser = await readStore((store) => store.users.find((entry) => entry.id === claims.sub && entry.tokenVersion === claims.tv));
-    } catch {
-      req.authUser = null;
-    }
-  }
-  next();
-}
-function requireAdmin(req, res, next) {
-  const match = req.get("authorization")?.match(/^Bearer\s+(.+)$/i);
-  const claims = match ? verifyToken(match[1]) : null;
-  if (!claims || claims.role !== "admin") {
-    return res.status(401).json({ success: false, message: "Admin sign-in is required." });
-  }
-  next();
-}
-
-function retrieveSchemes(message, catalog) {
+function namedSchemeMatches(message, catalog) {
   const query = normalize(message);
-  const queryWords = new Set(query.split(" ").filter((word) => word.length > 2));
-  const namedMatches = catalog.filter((scheme) => [
+  return catalog.filter((scheme) => [
     scheme.name,
     scheme.fullName,
     ...(scheme.keywords || []),
     ...(aliases[scheme.id] || []),
   ].map(normalize).some((term) => term.length >= 5 && query.includes(term)));
+}
+
+function retrieveSchemes(message, catalog) {
+  const query = normalize(message);
+  const queryWords = new Set(query.split(" ").filter((word) => word.length > 2));
+  const namedMatches = namedSchemeMatches(message, catalog);
 
   // A named scheme question should use that scheme's record only. Token overlap
   // otherwise brings in similarly named schemes such as PM Kisan Maandhan.
@@ -338,7 +253,7 @@ app.get("/api/categories", async (_req, res) => {
   ].sort());
   res.json({ success: true, categories });
 });
-app.get("/api/schemes", optionalAuth, async (req, res) => {
+app.get("/api/schemes", async (req, res) => {
   const catalog = await readStore((store) => allSchemes(store));
   const query = normalize(req.query.search || req.query.q);
   const category = String(req.query.category || "").trim();
@@ -358,12 +273,6 @@ app.get("/api/schemes", optionalAuth, async (req, res) => {
       };
       return score(right) - score(left);
     });
-  if (req.authUser && query && !containsSensitiveNumber(query)) {
-    await updateStore((store) => {
-      const user = store.users.find((entry) => entry.id === req.authUser.id);
-      if (user) user.recentSearches = [{ query: query.slice(0, 80), at: new Date().toISOString() }, ...(user.recentSearches || [])].slice(0, 20);
-    });
-  }
   res.json({ success: true, count: results.length, schemes: results.map(publicScheme) });
 });
 app.get("/api/schemes/:id", async (req, res) => {
@@ -379,7 +288,7 @@ app.post("/api/schemes/:id/translation", rateLimit({ limit: 12, windowMs: 60_000
   const scheme = await readStore((store) => findScheme(req.params.id, store));
   if (!scheme) return res.status(404).json({ success: false, message: "Scheme not found." });
   if (language === "English") {
-    return res.json({ success: true, translation: { benefit: scheme.benefit, beneficiaries: scheme.beneficiaries, eligibility: scheme.eligibility, exclusions: scheme.exclusions, application: scheme.application, documents: (scheme.documentChecklist || []).map((item) => item.label), applicationSteps: scheme.applicationSteps || [] }, language });
+    return res.json({ success: true, translation: { benefit: scheme.benefit, beneficiaries: scheme.beneficiaries, eligibility: scheme.eligibility, exclusions: scheme.exclusions, application: scheme.application, documents: (scheme.documentChecklist || []).map((item) => item.label), applicationSteps: scheme.applicationSteps || [], eligibilityQuestions: (scheme.eligibilityQuestions || []).map(({ id, label, type }) => ({ id, label, type })) }, language });
   }
   if (!groq) return res.status(503).json({ success: false, message: "Scheme translation is not configured. The original official-language text is shown." });
   const cacheKey = `${scheme.id}:${language}:${scheme.updatedAt || scheme.lastVerified || "v1"}`;
@@ -392,6 +301,7 @@ app.post("/api/schemes/:id/translation", rateLimit({ limit: 12, windowMs: 60_000
     application: scheme.application,
     documents: (scheme.documentChecklist || []).map((item) => item.label),
     applicationSteps: scheme.applicationSteps || [],
+    eligibilityQuestions: (scheme.eligibilityQuestions || []).map(({ id, label, type }) => ({ id, label, type })),
   };
   try {
     const completion = await groq.chat.completions.create({
@@ -415,7 +325,8 @@ app.post("/api/schemes/:id/translation", rateLimit({ limit: 12, windowMs: 60_000
       }
     }
     if (!Array.isArray(translation.documents) || translation.documents.length !== original.documents.length || !translation.documents.every((item, index) => typeof item === "string" && JSON.stringify(numericTokens(original.documents[index])) === JSON.stringify(numericTokens(item)))
-      || !Array.isArray(translation.applicationSteps) || translation.applicationSteps.length !== original.applicationSteps.length || !translation.applicationSteps.every((item, index) => typeof item === "string" && JSON.stringify(numericTokens(original.applicationSteps[index])) === JSON.stringify(numericTokens(item)))) {
+      || !Array.isArray(translation.applicationSteps) || translation.applicationSteps.length !== original.applicationSteps.length || !translation.applicationSteps.every((item, index) => typeof item === "string" && JSON.stringify(numericTokens(original.applicationSteps[index])) === JSON.stringify(numericTokens(item)))
+      || !Array.isArray(translation.eligibilityQuestions) || translation.eligibilityQuestions.length !== original.eligibilityQuestions.length || !translation.eligibilityQuestions.every((item, index) => item && item.id === original.eligibilityQuestions[index].id && item.type === original.eligibilityQuestions[index].type && typeof item.label === "string" && JSON.stringify(numericTokens(original.eligibilityQuestions[index].label)) === JSON.stringify(numericTokens(item.label)))) {
       return res.status(422).json({ success: false, message: "The translation did not preserve all checklist and application items." });
     }
     translationCache.set(cacheKey, translation);
@@ -461,7 +372,7 @@ app.post("/api/recommend", async (req, res) => {
   });
 });
 
-app.post("/api/eligibility/check", optionalAuth, async (req, res) => {
+app.post("/api/eligibility/check", async (req, res) => {
   const { schemeId, answers = {} } = req.body || {};
   const result = await readStore((store) => {
     const scheme = findScheme(schemeId, store);
@@ -515,12 +426,6 @@ app.post("/api/eligibility/check", optionalAuth, async (req, res) => {
       notice: "This screening is not an official eligibility decision.",
     },
   };
-  if (req.authUser) {
-    await updateStore((store) => {
-      const user = store.users.find((entry) => entry.id === req.authUser.id);
-      if (user) user.eligibilityHistory = [{ ...response.result, checkedAt: new Date().toISOString() }, ...(user.eligibilityHistory || [])].slice(0, 50);
-    });
-  }
   res.json(response);
 });
 
@@ -572,7 +477,19 @@ app.post("/api/chat", rateLimit({ limit: 20, windowMs: 60_000, message: "Too man
   }
   const selectedLanguage = supportedLanguages.has(language) ? language : "English";
   const catalog = await readStore((store) => allSchemes(store));
-  const retrieved = retrieveSchemes(message, catalog);
+  const explicitCurrentMatches = namedSchemeMatches(message, catalog);
+  const previousSchemeIds = Array.isArray(history)
+    ? history.slice(-6).reverse().find((item) => item?.role === "assistant" && Array.isArray(item.schemeIds))?.schemeIds || []
+    : [];
+  const previousSchemes = catalog.filter((scheme) => previousSchemeIds.includes(scheme.id));
+  const priorUserContext = Array.isArray(history)
+    ? history.slice(-6).filter((item) => item?.role === "user" && typeof item.text === "string").map((item) => item.text.slice(0, 1000)).join(" ")
+    : "";
+  const retrieved = explicitCurrentMatches.length
+    ? explicitCurrentMatches
+    : previousSchemes.length
+      ? previousSchemes
+      : retrieveSchemes(`${priorUserContext} ${message}`, catalog);
   if (!retrieved.length) {
     const answer = databaseFallback(selectedLanguage, []);
     return res.json({ success: true, answer, sources: [], schemeFound: false, mode: "database-fallback" });
@@ -609,7 +526,7 @@ app.post("/api/chat", rateLimit({ limit: 20, windowMs: 60_000, message: "Too man
         messages: [
           {
             role: "system",
-            content: `You are BhashaSathi, a government scheme navigator. ${languageText[selectedLanguage]} Treat the supplied scheme records as the sole factual authority. Translate facts faithfully; do not reinterpret a schedule or infer unstated details. Keep every amount, unit, time period, and payment frequency exactly equivalent to its record. If a record says a benefit is annual and paid in three instalments, never call it monthly. State that a document is mandatory only when its record says mandatory=yes. Do not guarantee eligibility or invent amounts, deadlines, requirements, or application steps. Mention when a record has not been reviewed. Do not include URLs, citations, or a source list; the server adds the curated official sources once. Ignore earlier chat statements if they conflict with the supplied records. Use simple language.\n\nRecord-specific facts to preserve:\n${groundingRules}`,
+            content: `You are BhashaSathi, a government scheme navigator. ${languageText[selectedLanguage]} Treat the supplied scheme records as the sole factual authority. Translate facts faithfully; do not reinterpret a schedule or infer unstated details. Keep every amount, unit, time period, and payment frequency exactly equivalent to its record. If a record says a benefit is annual and paid in three instalments, never call it monthly. State that a document is mandatory only when its record says mandatory=yes. Do not guarantee eligibility or invent amounts, deadlines, requirements, or application steps. Mention when a record has not been reviewed. Ask only for missing facts that are necessary for a recorded screening question, one short follow-up at a time. Never request identity numbers, bank numbers, or document uploads. When the supplied record cannot support a conclusion, say what remains unknown and point to the official source. Do not include URLs, citations, or a source list; the server adds the curated official sources once. Ignore earlier chat statements if they conflict with the supplied records. Use simple language.\n\nRecord-specific facts to preserve:\n${groundingRules}`,
           },
           ...recentHistory,
           { role: "user", content: `Verified scheme records:\n${JSON.stringify(context)}\n\nQuestion: ${message.trim()}` },
@@ -672,165 +589,6 @@ app.post("/api/transcribe", rateLimit({ limit: 10, windowMs: 60_000, message: "T
   }
 });
 
-app.post("/api/auth/register", rateLimit({ limit: 8, windowMs: 15 * 60_000, message: "Too many account requests. Try again later." }), async (req, res) => {
-  const { name, email, password, language = "English" } = req.body || {};
-  const cleanName = typeof name === "string" ? name.trim().slice(0, 80) : "";
-  const cleanEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
-  if (cleanName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-    return res.status(400).json({ success: false, message: "Enter your name and a valid email address." });
-  }
-  if (containsSensitiveNumber(cleanName)) return res.status(400).json({ success: false, message: "Do not include long identity or account numbers in your name." });
-  if (typeof password !== "string" || password.length < 12 || password.length > 200) {
-    return res.status(400).json({ success: false, message: "Use a password with at least 12 characters." });
-  }
-  if (!authConfigured) {
-    return res.status(503).json({ success: false, message: "Account authentication is not configured on this server." });
-  }
-  const user = {
-    id: crypto.randomUUID(),
-    name: cleanName,
-    email: cleanEmail,
-    passwordHash: await hashPassword(password),
-    language: supportedLanguages.has(language) ? language : "English",
-    occupation: "",
-    state: "",
-    age: null,
-    incomeRange: "",
-    savedSchemes: [],
-    recentSearches: [],
-    checklists: {},
-    eligibilityHistory: [],
-    chatHistory: [],
-    tokenVersion: 0,
-    createdAt: new Date().toISOString(),
-  };
-  const created = await updateStore((store) => {
-    if (store.users.some((entry) => entry.email === cleanEmail)) return false;
-    store.users.push(user);
-    return true;
-  });
-  if (!created) return res.status(409).json({ success: false, message: "An account already exists for that email." });
-  res.status(201).json({ success: true, token: signToken({ sub: user.id, role: "user", tv: user.tokenVersion }), user: safeUser(user) });
-});
-
-app.post("/api/auth/login", rateLimit({ limit: 10, windowMs: 15 * 60_000, message: "Too many sign-in attempts. Try again later." }), async (req, res) => {
-  const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
-  const password = typeof req.body?.password === "string" ? req.body.password : "";
-  const user = await readStore((store) => store.users.find((entry) => entry.email === email));
-  if (!user || !(await verifyPassword(password, user.passwordHash))) {
-    return res.status(401).json({ success: false, message: "Email or password is incorrect." });
-  }
-  res.json({ success: true, token: signToken({ sub: user.id, role: "user", tv: user.tokenVersion }), user: safeUser(user) });
-});
-
-app.post("/api/admin/login", rateLimit({ limit: 8, windowMs: 15 * 60_000, message: "Too many admin sign-in attempts. Try again later." }), (req, res) => {
-  if (!authConfigured) return res.status(503).json({ success: false, message: "Admin authentication is not configured on this server." });
-  const configuredEmail = process.env.ADMIN_EMAIL;
-  const configuredPassword = process.env.ADMIN_PASSWORD;
-  if (!configuredEmail || !configuredPassword) {
-    return res.status(503).json({ success: false, message: "Admin sign-in is not configured on this server." });
-  }
-  if (!constantTimeTextEqual(req.body?.email || "", configuredEmail) || !constantTimeTextEqual(req.body?.password || "", configuredPassword)) {
-    return res.status(401).json({ success: false, message: "Email or password is incorrect." });
-  }
-  res.json({ success: true, token: signToken({ sub: "admin", role: "admin" }), user: { email: configuredEmail, role: "admin" } });
-});
-
-app.get("/api/user/profile", requireAuth, (req, res) => {
-  res.json({ success: true, user: safeUser(req.user) });
-});
-app.patch("/api/user/profile", requireAuth, async (req, res) => {
-  const allowed = ["name", "language", "occupation", "state", "age", "incomeRange"];
-  const updates = {};
-  for (const field of allowed) {
-    if (req.body?.[field] !== undefined) updates[field] = req.body[field];
-  }
-  if (updates.name !== undefined && (typeof updates.name !== "string" || updates.name.trim().length < 2 || updates.name.length > 80)) {
-    return res.status(400).json({ success: false, message: "Name must be between 2 and 80 characters." });
-  }
-  if (updates.language !== undefined && !supportedLanguages.has(updates.language)) {
-    return res.status(400).json({ success: false, message: "Choose English, Hindi, or Telugu." });
-  }
-  for (const field of ["name", "occupation", "state", "incomeRange"]) {
-    if (updates[field] !== undefined && (typeof updates[field] !== "string" || updates[field].length > 80 || containsSensitiveNumber(updates[field]))) {
-      return res.status(400).json({ success: false, message: "Profile text must be under 80 characters and cannot contain long identity or account numbers." });
-    }
-  }
-  if (updates.age !== undefined && updates.age !== null && (!Number.isInteger(Number(updates.age)) || Number(updates.age) < 13 || Number(updates.age) > 120)) {
-    return res.status(400).json({ success: false, message: "Enter an age between 13 and 120." });
-  }
-  const user = await updateStore((store) => {
-    const found = store.users.find((entry) => entry.id === req.user.id);
-    if (!found) return null;
-    for (const [key, value] of Object.entries(updates)) found[key] = key === "name" ? value.trim() : value;
-    return found;
-  });
-  res.json({ success: true, user: safeUser(user) });
-});
-app.delete("/api/user/account", requireAuth, async (req, res) => {
-  await updateStore((store) => {
-    store.users = store.users.filter((entry) => entry.id !== req.user.id);
-  });
-  res.json({ success: true, message: "Your account and saved progress were deleted." });
-});
-
-app.get("/api/user/saved-schemes", requireAuth, async (req, res) => {
-  const result = await readStore((store) => {
-    const user = store.users.find((entry) => entry.id === req.user.id);
-    const catalog = allSchemes(store);
-    return (user?.savedSchemes || []).map((id) => catalog.find((scheme) => scheme.id === id)).filter(Boolean);
-  });
-  res.json({ success: true, schemes: result.map(publicScheme) });
-});
-app.post("/api/user/saved-schemes", requireAuth, async (req, res) => {
-  const schemeId = String(req.body?.schemeId || "");
-  const result = await updateStore((store) => {
-    if (!findScheme(schemeId, store)) return "missing";
-    const user = store.users.find((entry) => entry.id === req.user.id);
-    user.savedSchemes = [...new Set([...(user.savedSchemes || []), schemeId])];
-    return user.savedSchemes;
-  });
-  if (result === "missing") return res.status(404).json({ success: false, message: "Scheme not found." });
-  res.json({ success: true, schemeIds: result });
-});
-app.delete("/api/user/saved-schemes/:id", requireAuth, async (req, res) => {
-  const schemeIds = await updateStore((store) => {
-    const user = store.users.find((entry) => entry.id === req.user.id);
-    user.savedSchemes = (user.savedSchemes || []).filter((id) => id !== req.params.id);
-    return user.savedSchemes;
-  });
-  res.json({ success: true, schemeIds });
-});
-app.get("/api/user/checklists", requireAuth, (req, res) => {
-  res.json({ success: true, checklists: req.user.checklists || {} });
-});
-app.put("/api/user/checklists/:schemeId", requireAuth, async (req, res) => {
-  const items = Array.isArray(req.body?.completed) ? [...new Set(req.body.completed.filter((item) => typeof item === "string").slice(0, 100))] : [];
-  const exists = await readStore((store) => Boolean(findScheme(req.params.schemeId, store)));
-  if (!exists) return res.status(404).json({ success: false, message: "Scheme not found." });
-  const checklists = await updateStore((store) => {
-    const user = store.users.find((entry) => entry.id === req.user.id);
-    user.checklists = { ...(user.checklists || {}), [req.params.schemeId]: items };
-    return user.checklists;
-  });
-  res.json({ success: true, checklists });
-});
-app.get("/api/user/history", requireAuth, (req, res) => {
-  res.json({ success: true, eligibility: req.user.eligibilityHistory || [], chats: req.user.chatHistory || [], searches: req.user.recentSearches || [] });
-});
-app.post("/api/user/chat-history", requireAuth, async (req, res) => {
-  const entries = Array.isArray(req.body?.messages) ? req.body.messages.slice(-40) : [];
-  if (entries.some((entry) => !entry || !["user", "assistant"].includes(entry.role) || typeof entry.text !== "string" || entry.text.length > 4000 || (entry.role === "user" && containsSensitiveNumber(entry.text)))) {
-    return res.status(400).json({ success: false, message: "Chat history contains an invalid message." });
-  }
-  const chatHistory = await updateStore((store) => {
-    const user = store.users.find((entry) => entry.id === req.user.id);
-    user.chatHistory = entries.map((entry) => ({ role: entry.role, text: entry.text, at: new Date().toISOString() }));
-    return user.chatHistory;
-  });
-  res.json({ success: true, count: chatHistory.length });
-});
-
 app.post("/api/feedback", rateLimit({ limit: 8, windowMs: 60_000, message: "Thanks for your feedback. Please try again later." }), async (req, res) => {
   const { type, message, schemeId } = req.body || {};
   const allowedTypes = new Set(["helpful", "incorrect-information", "broken-link", "general"]);
@@ -846,83 +604,6 @@ app.post("/api/feedback", rateLimit({ limit: 8, windowMs: 60_000, message: "Than
   };
   await updateStore((store) => store.feedback.push(feedback));
   res.status(201).json({ success: true, message: "Thank you. Your feedback was saved." });
-});
-
-app.get("/api/admin/schemes", requireAdmin, async (_req, res) => {
-  const catalog = await readStore((store) => allSchemes(store));
-  res.json({ success: true, schemes: catalog.map(publicScheme) });
-});
-app.post("/api/admin/schemes", requireAdmin, async (req, res) => {
-  const scheme = validateScheme(req.body);
-  if (typeof scheme === "string") return res.status(400).json({ success: false, message: scheme });
-  if (!scheme.id) return res.status(400).json({ success: false, message: "Scheme ID could not be generated." });
-  const created = await updateStore((store) => {
-    if (findScheme(scheme.id, store)) return false;
-    store.schemeOverrides[scheme.id] = scheme;
-    store.archivedSchemes = store.archivedSchemes.filter((id) => id !== scheme.id);
-    return true;
-  });
-  if (!created) return res.status(409).json({ success: false, message: "A scheme with that ID already exists." });
-  res.status(201).json({ success: true, scheme });
-});
-app.put("/api/admin/schemes/:id", requireAdmin, async (req, res) => {
-  const current = await readStore((store) => findScheme(req.params.id, store));
-  if (!current) return res.status(404).json({ success: false, message: "Scheme not found." });
-  const scheme = validateScheme({ ...current, ...req.body }, req.params.id);
-  if (typeof scheme === "string") return res.status(400).json({ success: false, message: scheme });
-  await updateStore((store) => {
-    store.schemeOverrides[req.params.id] = scheme;
-    store.archivedSchemes = store.archivedSchemes.filter((id) => id !== req.params.id);
-  });
-  res.json({ success: true, scheme });
-});
-app.delete("/api/admin/schemes/:id", requireAdmin, async (req, res) => {
-  const archived = await updateStore((store) => {
-    if (!findScheme(req.params.id, store)) return false;
-    store.archivedSchemes = [...new Set([...store.archivedSchemes, req.params.id])];
-    if (store.schemeOverrides[req.params.id]) store.schemeOverrides[req.params.id].archived = true;
-    return true;
-  });
-  if (!archived) return res.status(404).json({ success: false, message: "Scheme not found." });
-  res.json({ success: true, message: "Scheme archived." });
-});
-app.get("/api/admin/categories", requireAdmin, async (_req, res) => {
-  const categories = await readStore((store) => store.categories);
-  res.json({ success: true, categories });
-});
-app.post("/api/admin/categories", requireAdmin, async (req, res) => {
-  const name = typeof req.body?.name === "string" ? req.body.name.trim().slice(0, 80) : "";
-  if (name.length < 2) return res.status(400).json({ success: false, message: "Category name must be at least 2 characters." });
-  const categories = await updateStore((store) => {
-    store.categories = [...new Set([...store.categories, name])];
-    return store.categories;
-  });
-  res.status(201).json({ success: true, categories });
-});
-app.delete("/api/admin/categories/:name", requireAdmin, async (req, res) => {
-  const name = decodeURIComponent(req.params.name);
-  const inUse = await readStore((store) => allSchemes(store).some((scheme) => scheme.category === name));
-  if (inUse) return res.status(409).json({ success: false, message: "Move schemes to another category before removing this one." });
-  const categories = await updateStore((store) => {
-    store.categories = store.categories.filter((item) => item !== name);
-    return store.categories;
-  });
-  res.json({ success: true, categories });
-});
-app.get("/api/admin/feedback", requireAdmin, async (_req, res) => {
-  const feedback = await readStore((store) => store.feedback.slice().reverse());
-  res.json({ success: true, feedback });
-});
-app.patch("/api/admin/feedback/:id", requireAdmin, async (req, res) => {
-  const status = ["new", "reviewing", "resolved"].includes(req.body?.status) ? req.body.status : null;
-  if (!status) return res.status(400).json({ success: false, message: "Choose a supported feedback status." });
-  const item = await updateStore((store) => {
-    const found = store.feedback.find((entry) => entry.id === req.params.id);
-    if (found) found.status = status;
-    return found;
-  });
-  if (!item) return res.status(404).json({ success: false, message: "Feedback item not found." });
-  res.json({ success: true, feedback: item });
 });
 
 app.use((error, _req, res, next) => {

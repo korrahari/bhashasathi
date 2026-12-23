@@ -12,10 +12,13 @@ The catalogue is intentionally limited. It does not claim to contain every centr
 - Screening questions for PM-KISAN and PM Ujjwala. Other schemes show a source-check notice until reviewed rules are added.
 - Scheme comparison, document checklist, feedback reporting, and source-link reporting.
 - English, Hindi, and Telugu interface. Chat and voice use the selected language.
-- Chat retrieval from the local catalogue. When Groq is unavailable, the API returns a database-grounded fallback with official links.
+- Voice-first service journey: a citizen speaks or types a need, gets source-backed guidance, answers recorded follow-up questions by voice or choice, prepares a personal document checklist, and creates a mock application summary and readiness report.
+- Chat retrieval from the local catalogue. Follow-up questions reuse recent user context. When Groq is unavailable, the API returns a database-grounded fallback with official links.
+- Guided preparation uses the configured screening rules and document records. Readiness is a preparation aid, not an official eligibility decision; no application is sent to a government portal.
 - No sign-in or account is needed. Saved schemes, basic recommendation preferences, checklist progress, and chat history stay in this browser.
 - Architecture notes, citizen demo sequence, and a pitch-deck outline are in [`docs/`](docs/).
 - Browser speech recognition when available, with Groq Whisper as the backend fallback, plus browser speech output and stop controls.
+- The PM-KISAN path is the current guided-journey pilot. Confirm the exact organiser-approved journey and information pack before presenting it as an EY Techathon mission submission.
 
 The app does not request Aadhaar or bank account numbers. A document checklist only records whether the user marked an item complete.
 
@@ -71,6 +74,8 @@ Each record is in [`backend/data/schemes.js`](backend/data/schemes.js). A scheme
 
 ## Deployment
 
+The current live deployment uses [Vercel](https://bhashasathi.vercel.app) for the frontend and `https://bhashasathi-backend.onrender.com` for the API. The production bundle points to that Render origin. The API uses a single JSON store; confirm the Render persistent disk and backup configuration before depending on saved server-side feedback or catalogue updates.
+
 ### Render backend
 
 Create a Node web service from the repository root with:
@@ -98,4 +103,4 @@ The backend smoke suite uses an isolated temporary store and does not call Groq.
 
 ## Release readiness
 
-The repository contains the local implementation and deployment instructions. The live Vercel-to-Render deployment has not been validated from this workspace. Deployment requires hosting access, correct production environment variables, a valid Groq key for AI and transcription, and a final live browser check. The [demo script](docs/demo-script.md) and [pitch outline](docs/pitch-deck-outline.md) are prepared; the final PPTX and recorded demo still need presentation/recording tools and the live service.
+The Vercel frontend and Render API are deployed. The public API health endpoint, Vercel origin CORS, and English, Hindi, and Telugu chat responses were checked after deployment. Microphone permission and real-device speech performance still need a browser demo on the target devices. The [demo script](docs/demo-script.md) and [pitch outline](docs/pitch-deck-outline.md) are prepared; the final PPTX and recorded demo still need presentation and recording tools.

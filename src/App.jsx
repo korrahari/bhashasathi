@@ -7,13 +7,13 @@ const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:5001").r
 const LANGUAGE_LOCALES = { English: "en-IN", Hindi: "hi-IN", Telugu: "te-IN" };
 const COPY = {
   English: {
-    discover: "Find schemes", recommend: "Recommendations", eligibility: "Eligibility", documents: "Documents", compare: "Compare", assistant: "Ask AI", account: "My dashboard", admin: "Admin", hero: "Government schemes, made simple.", subtitle: "Find official scheme information and understand the next steps.", search: "Search schemes by name or need", all: "All categories", explore: "Explore government schemes", benefit: "Benefit", target: "Who it is for", eligibilityInfo: "Eligibility", documentsInfo: "Documents", apply: "How to apply", official: "Official source", verified: "Source reviewed", reviewNeeded: "Needs source review", view: "View details", save: "Save scheme", saved: "Saved", close: "Close", searchButton: "Search", occupation: "Occupation or situation", state: "State or UT", age: "Age (optional)", income: "Income range (optional)", getRecommendations: "Find relevant schemes", resultNotice: "Suggestions show possible relevance, not official eligibility.", chooseScheme: "Choose a scheme", runCheck: "Check my answers", submit: "Submit", complete: "Completed", saveProgress: "Save checklist", chooseCompare: "Select up to three schemes", compareNow: "Compare schemes", askPlaceholder: "Ask about a government scheme", send: "Send", speaking: "Stop speaking", listen: "Listen", login: "Sign in", register: "Create account", name: "Name", email: "Email", password: "Password (12+ characters)", signOut: "Sign out", profile: "Profile", savedSchemes: "Saved schemes", history: "Recent activity", accountDelete: "Delete my account", confirmDelete: "Permanently delete this account and saved progress?", feedback: "Report an issue", feedbackType: "Issue type", feedbackMessage: "Describe the issue", sendFeedback: "Send feedback", helpful: "This answer helped", incorrect: "Incorrect information", brokenLink: "Broken official link", general: "Other feedback", largerText: "Larger text", sourceNotice: "Check current rules and confirm with the government department before applying.", aiUnavailable: "AI is unavailable. This answer uses the local scheme records.", loading: "Loading…", empty: "No results found.", applyOfficial: "Open official portal", notEligible: "Does not appear eligible", moreInfo: "More information needed", appears: "Appears eligible based on answers", verify: "Final eligibility is decided by the department.", adminLogin: "Admin sign in", addScheme: "Add scheme", edit: "Edit", archive: "Archive", reviewStatus: "Source status", answer: "Answer", yes: "Yes", no: "No", unknown: "Not sure", none: "No saved activity yet.", logout: "Sign out", discoverDescription: "Search the current catalogue. Scheme records show whether their source has been reviewed.", privacy: "We do not ask for Aadhaar or bank account numbers.", job: "Job or livelihood (optional)", farmer: "Farmer", student: "Student", woman: "Woman", vendor: "Street vendor", artisan: "Artisan or craftsperson", health: "Health support", housing: "Housing", saveProfile: "Save profile", compareEmpty: "Select two or more schemes to compare.", checkSaved: "Progress saved on this device.", sourceUnknown: "Information not yet source-reviewed.", stepNote: "Use the official portal to confirm the latest process.", status: "Status", reportLink: "Report a broken link", check: "Check", category: "Category", select: "Select", savingsNote: "Only basic profile preferences are saved. Do not enter sensitive identity or bank details.", adminDescription: "Edit published scheme records and maintain source links.", sourceLabel: "Source label", sourceUrl: "Official source URL", lastVerified: "Last verified date", create: "Create", cancel: "Cancel", noQuestions: "A verified rule questionnaire is not available for this scheme yet. Use the official source.", reviewWarning: "This scheme record still needs source review.", searchResult: "schemes found", appTitle: "BhashaSathi", tagline: "AI for Bharat · Vernacular technology · Citizen services", whyMatches: "Why this may match", documentProgress: "Document checklist", clear: "Clear", language: "Language", footer: "Government scheme information with links to official sources. Final decisions are made by the relevant departments.", mic: "Speak", stop: "Stop recording", transcribing: "Transcribing audio…", thinking: "Checking scheme records…", chatHistory: "Chat history", eligibilityHistory: "Eligibility checks", adminFeedback: "User feedback", markReview: "Mark reviewing", resolve: "Mark resolved", noFeedback: "No feedback has been submitted.", dataCoverage: "Coverage is limited to the schemes listed here; this is not a complete national catalogue.", error: "Something went wrong. Please try again.", loginNeeded: "Sign in to save this progress across devices.", profileSaved: "Profile saved.", accountCreated: "Account created.", accountDeleted: "Account deleted.", compareFields: "Feature", lastUpdated: "Updated", report: "Report", verifiedDate: "Verified date", statePrompt: "All India", benefitTable: "Scheme benefit", department: "Department", languageResponse: "Response language",
+    discover: "Find schemes", recommend: "Recommendations", eligibility: "Eligibility", documents: "Documents", compare: "Compare", assistant: "Ask AI", hero: "Government schemes, made simple.", subtitle: "Find official scheme information and understand the next steps.", search: "Search schemes by name or need", all: "All categories", explore: "Explore government schemes", benefit: "Benefit", target: "Who it is for", eligibilityInfo: "Eligibility", documentsInfo: "Documents", apply: "How to apply", official: "Official source", verified: "Source reviewed", reviewNeeded: "Needs source review", view: "View details", save: "Save scheme", saved: "Saved", close: "Close", searchButton: "Search", occupation: "Occupation or situation", state: "State or UT", age: "Age (optional)", income: "Income range (optional)", getRecommendations: "Find relevant schemes", resultNotice: "Suggestions show possible relevance, not official eligibility.", chooseScheme: "Choose a scheme", runCheck: "Check my answers", submit: "Submit", complete: "Completed", saveProgress: "Save checklist", chooseCompare: "Select up to three schemes", compareNow: "Compare schemes", askPlaceholder: "Ask about a government scheme", send: "Send", speaking: "Stop speaking", listen: "Listen", savedSchemes: "Saved schemes", history: "Recent activity", feedback: "Report an issue", feedbackType: "Issue type", feedbackMessage: "Describe the issue", sendFeedback: "Send feedback", helpful: "This answer helped", incorrect: "Incorrect information", brokenLink: "Broken official link", general: "Other feedback", largerText: "Larger text", sourceNotice: "Check current rules and confirm with the government department before applying.", aiUnavailable: "AI is unavailable. This answer uses the local scheme records.", loading: "Loading…", empty: "No results found.", applyOfficial: "Open official portal", notEligible: "Does not appear eligible", moreInfo: "More information needed", appears: "Appears eligible based on answers", verify: "Final eligibility is decided by the department.", reviewStatus: "Source status", answer: "Answer", yes: "Yes", no: "No", unknown: "Not sure", none: "No saved activity yet.", discoverDescription: "Search the current catalogue. Scheme records show whether their source has been reviewed.", privacy: "We do not ask for Aadhaar or bank account numbers.", job: "Job or livelihood (optional)", farmer: "Farmer", student: "Student", woman: "Woman", vendor: "Street vendor", artisan: "Artisan or craftsperson", health: "Health support", housing: "Housing", saveProfile: "Save profile", compareEmpty: "Select two or more schemes to compare.", checkSaved: "Progress saved on this device.", sourceUnknown: "Information not yet source-reviewed.", stepNote: "Use the official portal to confirm the latest process.", status: "Status", reportLink: "Report a broken link", check: "Check", category: "Category", select: "Select", savingsNote: "Only basic profile preferences are saved. Do not enter sensitive identity or bank details.", lastVerified: "Last verified date", create: "Create", cancel: "Cancel", noQuestions: "A verified rule questionnaire is not available for this scheme yet. Use the official source.", reviewWarning: "This scheme record still needs source review.", searchResult: "schemes found", appTitle: "BhashaSathi", tagline: "AI for Bharat · Vernacular technology · Citizen services", whyMatches: "Why this may match", documentProgress: "Document checklist", clear: "Clear", language: "Language", footer: "Government scheme information with links to official sources. Final decisions are made by the relevant departments.", mic: "Speak", stop: "Stop recording", transcribing: "Transcribing audio…", thinking: "Checking scheme records…", chatHistory: "Chat history", eligibilityHistory: "Eligibility checks", adminFeedback: "User feedback", markReview: "Mark reviewing", resolve: "Mark resolved", noFeedback: "No feedback has been submitted.", dataCoverage: "Coverage is limited to the schemes listed here; this is not a complete national catalogue.", error: "Something went wrong. Please try again.", profileSaved: "Profile saved.", compareFields: "Feature", lastUpdated: "Updated", report: "Report", verifiedDate: "Verified date", statePrompt: "All India", benefitTable: "Scheme benefit", department: "Department", languageResponse: "Response language",
   },
   Hindi: {
-    discover: "योजनाएँ खोजें", recommend: "सुझाव", eligibility: "पात्रता", documents: "दस्तावेज़", compare: "तुलना", assistant: "AI से पूछें", account: "मेरा डैशबोर्ड", admin: "प्रशासन", hero: "सरकारी योजनाएँ, अब आसान।", subtitle: "आधिकारिक योजना जानकारी खोजें और अगले कदम समझें।", search: "नाम या ज़रूरत से योजनाएँ खोजें", all: "सभी श्रेणियाँ", explore: "सरकारी योजनाएँ देखें", benefit: "लाभ", target: "किसके लिए", eligibilityInfo: "पात्रता", documentsInfo: "दस्तावेज़", apply: "आवेदन कैसे करें", official: "आधिकारिक स्रोत", verified: "स्रोत की समीक्षा हुई", reviewNeeded: "स्रोत की समीक्षा आवश्यक", view: "विवरण देखें", save: "योजना सहेजें", saved: "सहेजी गई", close: "बंद करें", searchButton: "खोजें", occupation: "पेशा या परिस्थिति", state: "राज्य या केंद्रशासित प्रदेश", age: "आयु (वैकल्पिक)", income: "आय सीमा (वैकल्पिक)", getRecommendations: "संबंधित योजनाएँ खोजें", resultNotice: "ये सुझाव संभावित प्रासंगिकता दिखाते हैं, आधिकारिक पात्रता नहीं।", chooseScheme: "योजना चुनें", runCheck: "मेरे उत्तर जाँचें", submit: "जमा करें", complete: "पूरा हुआ", saveProgress: "सूची सहेजें", chooseCompare: "तीन तक योजनाएँ चुनें", compareNow: "योजनाओं की तुलना करें", askPlaceholder: "सरकारी योजना के बारे में पूछें", send: "भेजें", speaking: "बोलना रोकें", listen: "सुनें", login: "साइन इन करें", register: "खाता बनाएँ", name: "नाम", email: "ईमेल", password: "पासवर्ड (कम से कम 12 अक्षर)", signOut: "साइन आउट", profile: "प्रोफ़ाइल", savedSchemes: "सहेजी गई योजनाएँ", history: "हाल की गतिविधि", accountDelete: "मेरा खाता हटाएँ", confirmDelete: "क्या यह खाता और सहेजी गई प्रगति स्थायी रूप से हटाएँ?", feedback: "समस्या बताएँ", feedbackType: "समस्या का प्रकार", feedbackMessage: "समस्या का विवरण", sendFeedback: "प्रतिक्रिया भेजें", helpful: "यह उत्तर उपयोगी था", incorrect: "गलत जानकारी", brokenLink: "टूटा हुआ आधिकारिक लिंक", general: "अन्य प्रतिक्रिया", largerText: "बड़ा अक्षर", sourceNotice: "आवेदन से पहले वर्तमान नियम जाँचें और सरकारी विभाग से पुष्टि करें।", aiUnavailable: "AI उपलब्ध नहीं है। यह उत्तर स्थानीय योजना रिकॉर्ड पर आधारित है।", loading: "लोड हो रहा है…", empty: "कोई परिणाम नहीं मिला।", applyOfficial: "आधिकारिक पोर्टल खोलें", notEligible: "उत्तर के आधार पर पात्र नहीं लगते", moreInfo: "और जानकारी चाहिए", appears: "उत्तर के आधार पर पात्र लगते हैं", verify: "अंतिम पात्रता विभाग तय करता है।", adminLogin: "प्रशासन साइन इन", addScheme: "योजना जोड़ें", edit: "संपादित करें", archive: "संग्रहित करें", reviewStatus: "स्रोत की स्थिति", answer: "उत्तर", yes: "हाँ", no: "नहीं", unknown: "पता नहीं", none: "अभी कोई सहेजी गई गतिविधि नहीं।", logout: "साइन आउट", discoverDescription: "मौजूदा सूची खोजें। हर योजना बताती है कि स्रोत की समीक्षा हुई है या नहीं।", privacy: "हम आधार या बैंक खाता संख्या नहीं माँगते।", job: "पेशा या आजीविका (वैकल्पिक)", farmer: "किसान", student: "विद्यार्थी", woman: "महिला", vendor: "रेहड़ी-पटरी विक्रेता", artisan: "कारीगर", health: "स्वास्थ्य सहायता", housing: "आवास", saveProfile: "प्रोफ़ाइल सहेजें", compareEmpty: "तुलना के लिए दो या अधिक योजनाएँ चुनें।", checkSaved: "प्रगति इस डिवाइस पर सहेजी गई।", sourceUnknown: "जानकारी के स्रोत की समीक्षा बाकी है।", stepNote: "नवीनतम प्रक्रिया की पुष्टि आधिकारिक पोर्टल से करें।", status: "स्थिति", reportLink: "टूटा लिंक बताएँ", check: "जाँचें", category: "श्रेणी", select: "चुनें", savingsNote: "केवल बुनियादी प्रोफ़ाइल प्राथमिकताएँ सहेजी जाती हैं। पहचान या बैंक विवरण न भरें।", adminDescription: "योजना रिकॉर्ड संपादित करें और स्रोत लिंक सँभालें।", sourceLabel: "स्रोत का नाम", sourceUrl: "आधिकारिक स्रोत URL", lastVerified: "अंतिम सत्यापन तिथि", create: "बनाएँ", cancel: "रद्द करें", noQuestions: "इस योजना के लिए सत्यापित प्रश्नावली उपलब्ध नहीं है। आधिकारिक स्रोत देखें।", reviewWarning: "इस योजना के स्रोत की समीक्षा बाकी है।", searchResult: "योजनाएँ मिलीं", dataCoverage: "यहाँ केवल सूचीबद्ध योजनाएँ हैं; यह पूरे देश की पूरी सूची नहीं है।", error: "कुछ गड़बड़ हुई। फिर प्रयास करें।", loginNeeded: "अलग-अलग डिवाइस पर प्रगति सहेजने के लिए साइन इन करें।", profileSaved: "प्रोफ़ाइल सहेजी गई।", accountCreated: "खाता बन गया।", accountDeleted: "खाता हटाया गया।", compareFields: "विशेषता", lastUpdated: "अपडेट", statePrompt: "अखिल भारत", department: "विभाग", languageResponse: "उत्तर की भाषा", footer: "आधिकारिक स्रोतों से जुड़ी योजना जानकारी। अंतिम निर्णय संबंधित विभाग लेते हैं।", mic: "बोलें", stop: "रिकॉर्डिंग रोकें", transcribing: "ऑडियो का लिखित रूप बन रहा है…", thinking: "योजना रिकॉर्ड देख रहे हैं…", chatHistory: "चैट इतिहास", eligibilityHistory: "पात्रता जाँच", adminFeedback: "उपयोगकर्ता प्रतिक्रिया", markReview: "समीक्षा में रखें", resolve: "समाधान हुआ", noFeedback: "कोई प्रतिक्रिया नहीं मिली।",  benefitTable: "योजना का लाभ",
+    discover: "योजनाएँ खोजें", recommend: "सुझाव", eligibility: "पात्रता", documents: "दस्तावेज़", compare: "तुलना", assistant: "AI से पूछें", hero: "सरकारी योजनाएँ, अब आसान।", subtitle: "आधिकारिक योजना जानकारी खोजें और अगले कदम समझें।", search: "नाम या ज़रूरत से योजनाएँ खोजें", all: "सभी श्रेणियाँ", explore: "सरकारी योजनाएँ देखें", benefit: "लाभ", target: "किसके लिए", eligibilityInfo: "पात्रता", documentsInfo: "दस्तावेज़", apply: "आवेदन कैसे करें", official: "आधिकारिक स्रोत", verified: "स्रोत की समीक्षा हुई", reviewNeeded: "स्रोत की समीक्षा आवश्यक", view: "विवरण देखें", save: "योजना सहेजें", saved: "सहेजी गई", close: "बंद करें", searchButton: "खोजें", occupation: "पेशा या परिस्थिति", state: "राज्य या केंद्रशासित प्रदेश", age: "आयु (वैकल्पिक)", income: "आय सीमा (वैकल्पिक)", getRecommendations: "संबंधित योजनाएँ खोजें", resultNotice: "ये सुझाव संभावित प्रासंगिकता दिखाते हैं, आधिकारिक पात्रता नहीं।", chooseScheme: "योजना चुनें", runCheck: "मेरे उत्तर जाँचें", submit: "जमा करें", complete: "पूरा हुआ", saveProgress: "सूची सहेजें", chooseCompare: "तीन तक योजनाएँ चुनें", compareNow: "योजनाओं की तुलना करें", askPlaceholder: "सरकारी योजना के बारे में पूछें", send: "भेजें", speaking: "बोलना रोकें", listen: "सुनें", savedSchemes: "सहेजी गई योजनाएँ", history: "हाल की गतिविधि", feedback: "समस्या बताएँ", feedbackType: "समस्या का प्रकार", feedbackMessage: "समस्या का विवरण", sendFeedback: "प्रतिक्रिया भेजें", helpful: "यह उत्तर उपयोगी था", incorrect: "गलत जानकारी", brokenLink: "टूटा हुआ आधिकारिक लिंक", general: "अन्य प्रतिक्रिया", largerText: "बड़ा अक्षर", sourceNotice: "आवेदन से पहले वर्तमान नियम जाँचें और सरकारी विभाग से पुष्टि करें।", aiUnavailable: "AI उपलब्ध नहीं है। यह उत्तर स्थानीय योजना रिकॉर्ड पर आधारित है।", loading: "लोड हो रहा है…", empty: "कोई परिणाम नहीं मिला।", applyOfficial: "आधिकारिक पोर्टल खोलें", notEligible: "उत्तर के आधार पर पात्र नहीं लगते", moreInfo: "और जानकारी चाहिए", appears: "उत्तर के आधार पर पात्र लगते हैं", verify: "अंतिम पात्रता विभाग तय करता है।", reviewStatus: "स्रोत की स्थिति", answer: "उत्तर", yes: "हाँ", no: "नहीं", unknown: "पता नहीं", none: "अभी कोई सहेजी गई गतिविधि नहीं।", discoverDescription: "मौजूदा सूची खोजें। हर योजना बताती है कि स्रोत की समीक्षा हुई है या नहीं।", privacy: "हम आधार या बैंक खाता संख्या नहीं माँगते।", job: "पेशा या आजीविका (वैकल्पिक)", farmer: "किसान", student: "विद्यार्थी", woman: "महिला", vendor: "रेहड़ी-पटरी विक्रेता", artisan: "कारीगर", health: "स्वास्थ्य सहायता", housing: "आवास", saveProfile: "प्रोफ़ाइल सहेजें", compareEmpty: "तुलना के लिए दो या अधिक योजनाएँ चुनें।", checkSaved: "प्रगति इस डिवाइस पर सहेजी गई।", sourceUnknown: "जानकारी के स्रोत की समीक्षा बाकी है।", stepNote: "नवीनतम प्रक्रिया की पुष्टि आधिकारिक पोर्टल से करें।", status: "स्थिति", reportLink: "टूटा लिंक बताएँ", check: "जाँचें", category: "श्रेणी", select: "चुनें", savingsNote: "केवल बुनियादी प्रोफ़ाइल प्राथमिकताएँ सहेजी जाती हैं। पहचान या बैंक विवरण न भरें।", lastVerified: "अंतिम सत्यापन तिथि", create: "बनाएँ", cancel: "रद्द करें", noQuestions: "इस योजना के लिए सत्यापित प्रश्नावली उपलब्ध नहीं है। आधिकारिक स्रोत देखें।", reviewWarning: "इस योजना के स्रोत की समीक्षा बाकी है।", searchResult: "योजनाएँ मिलीं", dataCoverage: "यहाँ केवल सूचीबद्ध योजनाएँ हैं; यह पूरे देश की पूरी सूची नहीं है।", error: "कुछ गड़बड़ हुई। फिर प्रयास करें।", profileSaved: "प्रोफ़ाइल सहेजी गई।", compareFields: "विशेषता", lastUpdated: "अपडेट", statePrompt: "अखिल भारत", department: "विभाग", languageResponse: "उत्तर की भाषा", footer: "आधिकारिक स्रोतों से जुड़ी योजना जानकारी। अंतिम निर्णय संबंधित विभाग लेते हैं।", mic: "बोलें", stop: "रिकॉर्डिंग रोकें", transcribing: "ऑडियो का लिखित रूप बन रहा है…", thinking: "योजना रिकॉर्ड देख रहे हैं…", chatHistory: "चैट इतिहास", eligibilityHistory: "पात्रता जाँच", adminFeedback: "उपयोगकर्ता प्रतिक्रिया", markReview: "समीक्षा में रखें", resolve: "समाधान हुआ", noFeedback: "कोई प्रतिक्रिया नहीं मिली।",  benefitTable: "योजना का लाभ",
   },
   Telugu: {
-    discover: "పథకాలను వెతకండి", recommend: "సిఫార్సులు", eligibility: "అర్హత", documents: "పత్రాలు", compare: "పోల్చండి", assistant: "AIని అడగండి", account: "నా డాష్‌బోర్డ్", admin: "నిర్వాహకుడు", hero: "ప్రభుత్వ పథకాలు, ఇప్పుడు సులభం.", subtitle: "అధికారిక పథక సమాచారం తెలుసుకుని తదుపరి దశలను చూడండి.", search: "పేరు లేదా అవసరంతో పథకాలను వెతకండి", all: "అన్ని వర్గాలు", explore: "ప్రభుత్వ పథకాలు", benefit: "ప్రయోజనం", target: "ఎవరి కోసం", eligibilityInfo: "అర్హత", documentsInfo: "పత్రాలు", apply: "ఎలా దరఖాస్తు చేయాలి", official: "అధికారిక మూలం", verified: "మూలం సమీక్షించబడింది", reviewNeeded: "మూల సమీక్ష అవసరం", view: "వివరాలు చూడండి", save: "పథకాన్ని సేవ్ చేయండి", saved: "సేవ్ అయింది", close: "మూసివేయి", searchButton: "వెతకండి", occupation: "వృత్తి లేదా పరిస్థితి", state: "రాష్ట్రం లేదా కేంద్రపాలిత ప్రాంతం", age: "వయస్సు (ఐచ్ఛికం)", income: "ఆదాయ పరిధి (ఐచ్ఛికం)", getRecommendations: "సంబంధిత పథకాలను కనుగొనండి", resultNotice: "ఇవి సాధ్యమైన సంబంధాన్ని మాత్రమే చూపిస్తాయి; అధికారిక అర్హత కాదు.", chooseScheme: "పథకాన్ని ఎంచుకోండి", runCheck: "నా సమాధానాలను తనిఖీ చేయండి", submit: "సమర్పించండి", complete: "పూర్తయింది", saveProgress: "జాబితాను సేవ్ చేయండి", chooseCompare: "మూడు వరకు పథకాలను ఎంచుకోండి", compareNow: "పథకాలను పోల్చండి", askPlaceholder: "ప్రభుత్వ పథకం గురించి అడగండి", send: "పంపండి", speaking: "మాట్లాడటం ఆపండి", listen: "వినండి", login: "సైన్ ఇన్", register: "ఖాతా సృష్టించండి", name: "పేరు", email: "ఇమెయిల్", password: "పాస్‌వర్డ్ (12+ అక్షరాలు)", signOut: "సైన్ అవుట్", profile: "ప్రొఫైల్", savedSchemes: "సేవ్ చేసిన పథకాలు", history: "ఇటీవలి కార్యకలాపం", accountDelete: "నా ఖాతాను తొలగించండి", confirmDelete: "ఈ ఖాతా మరియు సేవ్ చేసిన పురోగతిని శాశ్వతంగా తొలగించాలా?", feedback: "సమస్యను నివేదించండి", feedbackType: "సమస్య రకం", feedbackMessage: "సమస్య వివరాలు", sendFeedback: "అభిప్రాయాన్ని పంపండి", helpful: "ఈ సమాధానం ఉపయోగపడింది", incorrect: "తప్పు సమాచారం", brokenLink: "పని చేయని అధికారిక లింక్", general: "ఇతర అభిప్రాయం", largerText: "పెద్ద అక్షరాలు", sourceNotice: "దరఖాస్తు ముందు ప్రస్తుత నియమాలను తనిఖీ చేసి శాఖతో నిర్ధారించండి.", aiUnavailable: "AI అందుబాటులో లేదు. ఈ సమాధానం స్థానిక పథక రికార్డులపై ఆధారపడింది.", loading: "లోడ్ అవుతోంది…", empty: "ఫలితాలు లేవు.", applyOfficial: "అధికారిక పోర్టల్ తెరవండి", notEligible: "సమాధానాల ప్రకారం అర్హత ఉండకపోవచ్చు", moreInfo: "మరింత సమాచారం అవసరం", appears: "సమాధానాల ప్రకారం అర్హత ఉండవచ్చు", verify: "తుది అర్హతను శాఖ నిర్ణయిస్తుంది.", adminLogin: "నిర్వాహక సైన్ ఇన్", addScheme: "పథకాన్ని జోడించండి", edit: "సవరించండి", archive: "ఆర్కైవ్ చేయండి", reviewStatus: "మూల స్థితి", answer: "సమాధానం", yes: "అవును", no: "కాదు", unknown: "తెలియదు", none: "ఇంకా సేవ్ చేసిన కార్యకలాపం లేదు.", logout: "సైన్ అవుట్", discoverDescription: "ప్రస్తుత జాబితాను వెతకండి. మూలాన్ని సమీక్షించామో ప్రతి పథకం చూపిస్తుంది.", privacy: "ఆధార్ లేదా బ్యాంకు ఖాతా నంబర్లను మేము అడగము.", job: "వృత్తి లేదా జీవనోపాధి (ఐచ్ఛికం)", farmer: "రైతు", student: "విద్యార్థి", woman: "మహిళ", vendor: "వీధి వ్యాపారి", artisan: "కళాకారుడు లేదా చేతివృత్తిదారు", health: "ఆరోగ్య సహాయం", housing: "గృహం", saveProfile: "ప్రొఫైల్ సేవ్ చేయండి", compareEmpty: "పోల్చడానికి రెండు లేదా అంతకంటే ఎక్కువ పథకాలను ఎంచుకోండి.", checkSaved: "ఈ పరికరంలో పురోగతి సేవ్ అయింది.", sourceUnknown: "మూల సమాచారం ఇంకా సమీక్షించబడలేదు.", stepNote: "తాజా ప్రక్రియను అధికారిక పోర్టల్‌లో నిర్ధారించండి.", status: "స్థితి", reportLink: "పని చేయని లింక్‌ను నివేదించండి", check: "తనిఖీ", category: "వర్గం", select: "ఎంచుకోండి", savingsNote: "ప్రాథమిక ప్రొఫైల్ ప్రాధాన్యతలే సేవ్ అవుతాయి. గుర్తింపు లేదా బ్యాంకు వివరాలు ఇవ్వకండి.", adminDescription: "ప్రచురించిన పథక రికార్డులు, మూల లింకులను నిర్వహించండి.", sourceLabel: "మూలం పేరు", sourceUrl: "అధికారిక మూల URL", lastVerified: "చివరి ధృవీకరణ తేదీ", create: "సృష్టించండి", cancel: "రద్దు", noQuestions: "ఈ పథకానికి ధృవీకరించిన ప్రశ్నావళి ఇంకా లేదు. అధికారిక మూలాన్ని చూడండి.", reviewWarning: "ఈ పథక మూలాన్ని ఇంకా సమీక్షించాలి.", searchResult: "పథకాలు కనుగొనబడ్డాయి", dataCoverage: "ఇక్కడ జాబితా చేసిన పథకాలే ఉన్నాయి; ఇది దేశవ్యాప్తంగా పూర్తి జాబితా కాదు.", error: "ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.", loginNeeded: "పరికరాల మధ్య పురోగతిని సేవ్ చేయడానికి సైన్ ఇన్ చేయండి.", profileSaved: "ప్రొఫైల్ సేవ్ అయింది.", accountCreated: "ఖాతా సృష్టించబడింది.", accountDeleted: "ఖాతా తొలగించబడింది.", compareFields: "వివరం", lastUpdated: "నవీకరణ", department: "శాఖ", languageResponse: "సమాధాన భాష", footer: "అధికారిక మూలాలకు లింకులతో పథక సమాచారం. తుది నిర్ణయాలు సంబంధిత శాఖలవే.", mic: "మాట్లాడండి", stop: "రికార్డింగ్ ఆపండి", transcribing: "ఆడియోను లిప్యంతరీకరిస్తోంది…", thinking: "పథక రికార్డులను పరిశీలిస్తోంది…", chatHistory: "చాట్ చరిత్ర", eligibilityHistory: "అర్హత తనిఖీలు", adminFeedback: "వినియోగదారుల అభిప్రాయం", markReview: "సమీక్షలో పెట్టండి", resolve: "పరిష్కరించబడింది", noFeedback: "ఇంకా అభిప్రాయం లేదు.", benefitTable: "పథక ప్రయోజనం",
+    discover: "పథకాలను వెతకండి", recommend: "సిఫార్సులు", eligibility: "అర్హత", documents: "పత్రాలు", compare: "పోల్చండి", assistant: "AIని అడగండి", hero: "ప్రభుత్వ పథకాలు, ఇప్పుడు సులభం.", subtitle: "అధికారిక పథక సమాచారం తెలుసుకుని తదుపరి దశలను చూడండి.", search: "పేరు లేదా అవసరంతో పథకాలను వెతకండి", all: "అన్ని వర్గాలు", explore: "ప్రభుత్వ పథకాలు", benefit: "ప్రయోజనం", target: "ఎవరి కోసం", eligibilityInfo: "అర్హత", documentsInfo: "పత్రాలు", apply: "ఎలా దరఖాస్తు చేయాలి", official: "అధికారిక మూలం", verified: "మూలం సమీక్షించబడింది", reviewNeeded: "మూల సమీక్ష అవసరం", view: "వివరాలు చూడండి", save: "పథకాన్ని సేవ్ చేయండి", saved: "సేవ్ అయింది", close: "మూసివేయి", searchButton: "వెతకండి", occupation: "వృత్తి లేదా పరిస్థితి", state: "రాష్ట్రం లేదా కేంద్రపాలిత ప్రాంతం", age: "వయస్సు (ఐచ్ఛికం)", income: "ఆదాయ పరిధి (ఐచ్ఛికం)", getRecommendations: "సంబంధిత పథకాలను కనుగొనండి", resultNotice: "ఇవి సాధ్యమైన సంబంధాన్ని మాత్రమే చూపిస్తాయి; అధికారిక అర్హత కాదు.", chooseScheme: "పథకాన్ని ఎంచుకోండి", runCheck: "నా సమాధానాలను తనిఖీ చేయండి", submit: "సమర్పించండి", complete: "పూర్తయింది", saveProgress: "జాబితాను సేవ్ చేయండి", chooseCompare: "మూడు వరకు పథకాలను ఎంచుకోండి", compareNow: "పథకాలను పోల్చండి", askPlaceholder: "ప్రభుత్వ పథకం గురించి అడగండి", send: "పంపండి", speaking: "మాట్లాడటం ఆపండి", listen: "వినండి", savedSchemes: "సేవ్ చేసిన పథకాలు", history: "ఇటీవలి కార్యకలాపం", feedback: "సమస్యను నివేదించండి", feedbackType: "సమస్య రకం", feedbackMessage: "సమస్య వివరాలు", sendFeedback: "అభిప్రాయాన్ని పంపండి", helpful: "ఈ సమాధానం ఉపయోగపడింది", incorrect: "తప్పు సమాచారం", brokenLink: "పని చేయని అధికారిక లింక్", general: "ఇతర అభిప్రాయం", largerText: "పెద్ద అక్షరాలు", sourceNotice: "దరఖాస్తు ముందు ప్రస్తుత నియమాలను తనిఖీ చేసి శాఖతో నిర్ధారించండి.", aiUnavailable: "AI అందుబాటులో లేదు. ఈ సమాధానం స్థానిక పథక రికార్డులపై ఆధారపడింది.", loading: "లోడ్ అవుతోంది…", empty: "ఫలితాలు లేవు.", applyOfficial: "అధికారిక పోర్టల్ తెరవండి", notEligible: "సమాధానాల ప్రకారం అర్హత ఉండకపోవచ్చు", moreInfo: "మరింత సమాచారం అవసరం", appears: "సమాధానాల ప్రకారం అర్హత ఉండవచ్చు", verify: "తుది అర్హతను శాఖ నిర్ణయిస్తుంది.", reviewStatus: "మూల స్థితి", answer: "సమాధానం", yes: "అవును", no: "కాదు", unknown: "తెలియదు", none: "ఇంకా సేవ్ చేసిన కార్యకలాపం లేదు.", discoverDescription: "ప్రస్తుత జాబితాను వెతకండి. మూలాన్ని సమీక్షించామో ప్రతి పథకం చూపిస్తుంది.", privacy: "ఆధార్ లేదా బ్యాంకు ఖాతా నంబర్లను మేము అడగము.", job: "వృత్తి లేదా జీవనోపాధి (ఐచ్ఛికం)", farmer: "రైతు", student: "విద్యార్థి", woman: "మహిళ", vendor: "వీధి వ్యాపారి", artisan: "కళాకారుడు లేదా చేతివృత్తిదారు", health: "ఆరోగ్య సహాయం", housing: "గృహం", saveProfile: "ప్రొఫైల్ సేవ్ చేయండి", compareEmpty: "పోల్చడానికి రెండు లేదా అంతకంటే ఎక్కువ పథకాలను ఎంచుకోండి.", checkSaved: "ఈ పరికరంలో పురోగతి సేవ్ అయింది.", sourceUnknown: "మూల సమాచారం ఇంకా సమీక్షించబడలేదు.", stepNote: "తాజా ప్రక్రియను అధికారిక పోర్టల్‌లో నిర్ధారించండి.", status: "స్థితి", reportLink: "పని చేయని లింక్‌ను నివేదించండి", check: "తనిఖీ", category: "వర్గం", select: "ఎంచుకోండి", savingsNote: "ప్రాథమిక ప్రొఫైల్ ప్రాధాన్యతలే సేవ్ అవుతాయి. గుర్తింపు లేదా బ్యాంకు వివరాలు ఇవ్వకండి.", lastVerified: "చివరి ధృవీకరణ తేదీ", create: "సృష్టించండి", cancel: "రద్దు", noQuestions: "ఈ పథకానికి ధృవీకరించిన ప్రశ్నావళి ఇంకా లేదు. అధికారిక మూలాన్ని చూడండి.", reviewWarning: "ఈ పథక మూలాన్ని ఇంకా సమీక్షించాలి.", searchResult: "పథకాలు కనుగొనబడ్డాయి", dataCoverage: "ఇక్కడ జాబితా చేసిన పథకాలే ఉన్నాయి; ఇది దేశవ్యాప్తంగా పూర్తి జాబితా కాదు.", error: "ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.", profileSaved: "ప్రొఫైల్ సేవ్ అయింది.", compareFields: "వివరం", lastUpdated: "నవీకరణ", department: "శాఖ", languageResponse: "సమాధాన భాష", footer: "అధికారిక మూలాలకు లింకులతో పథక సమాచారం. తుది నిర్ణయాలు సంబంధిత శాఖలవే.", mic: "మాట్లాడండి", stop: "రికార్డింగ్ ఆపండి", transcribing: "ఆడియోను లిప్యంతరీకరిస్తోంది…", thinking: "పథక రికార్డులను పరిశీలిస్తోంది…", chatHistory: "చాట్ చరిత్ర", eligibilityHistory: "అర్హత తనిఖీలు", adminFeedback: "వినియోగదారుల అభిప్రాయం", markReview: "సమీక్షలో పెట్టండి", resolve: "పరిష్కరించబడింది", noFeedback: "ఇంకా అభిప్రాయం లేదు.", benefitTable: "పథక ప్రయోజనం",
   },
 };
 
@@ -92,6 +92,100 @@ COPY.Telugu.you = "మీరు";
 COPY.English.speechNotice = "English uses browser speech recognition when available. Hindi and Telugu use BhashaSathi’s multilingual backend transcription.";
 COPY.Hindi.speechNotice = "अंग्रेज़ी के लिए उपलब्ध होने पर ब्राउज़र की वॉइस पहचान इस्तेमाल होती है। हिंदी और तेलुगु के लिए भाषासाथी का बहुभाषी बैकएंड इस्तेमाल होता है।";
 COPY.Telugu.speechNotice = "ఇంగ్లీష్‌కు అందుబాటులో ఉన్నప్పుడు బ్రౌజర్ వాయిస్ గుర్తింపును ఉపయోగిస్తాం. హిందీ, తెలుగు కోసం భాషాసాథి బహుభాషా బ్యాకెండ్‌ను ఉపయోగిస్తాం.";
+COPY.English.hero = "Start with your voice. Find your next step.";
+COPY.English.subtitle = "Describe what you need. BhashaSathi helps you follow a source-backed service path.";
+COPY.English.tagline = "Voice-first citizen service navigator · English · हिंदी · తెలుగు";
+COPY.English.assistant = "Guided journey";
+COPY.English.askPlaceholder = "Speak or ask about a government service";
+COPY.English.actionAssistant = "Describe a need and prepare the next step";
+COPY.Hindi.hero = "अपनी बात कहें, अगला कदम जानें।";
+COPY.Hindi.subtitle = "अपनी ज़रूरत बताएँ। भाषासाथी आधिकारिक स्रोतों के आधार पर अगले कदम समझाएगा।";
+COPY.Hindi.tagline = "आवाज़ से नागरिक सेवा मार्गदर्शन · English · हिंदी · తెలుగు";
+COPY.Hindi.assistant = "सेवा यात्रा";
+COPY.Hindi.askPlaceholder = "बोलें या सरकारी सेवा के बारे में पूछें";
+COPY.Hindi.actionAssistant = "ज़रूरत बताएँ और अगला कदम तैयार करें";
+COPY.Telugu.hero = "మీ మాటతో మొదలుపెట్టి, తదుపరి అడుగు తెలుసుకోండి.";
+COPY.Telugu.subtitle = "మీ అవసరాన్ని చెప్పండి. అధికారిక ఆధారాలతో తదుపరి దశను భాషాసాథి వివరిస్తుంది.";
+COPY.Telugu.tagline = "వాయిస్ ద్వారా పౌర సేవల మార్గదర్శి · English · हिंदी · తెలుగు";
+COPY.Telugu.assistant = "సేవా ప్రయాణం";
+COPY.Telugu.askPlaceholder = "ప్రభుత్వ సేవ గురించి మాట్లాడండి లేదా అడగండి";
+COPY.Telugu.actionAssistant = "మీ అవసరాన్ని చెప్పి తదుపరి దశను సిద్ధం చేయండి";
+
+const JOURNEY_COPY = {
+  English: {
+    eyebrow: "VOICE-FIRST SERVICE JOURNEY", start: "Prepare for this service", title: "Guided service preparation",
+    welcome: "Speak your need or type it. When a scheme record matches, you can answer its recorded follow-up questions.",
+    intro: "Answer only the recorded screening questions. Do not enter identity or bank numbers.", questions: "Follow-up questions",
+    documents: "Personal document checklist", required: "Required in this scheme record", conditional: "Conditional in this scheme record",
+    confirm: "Confirm with the authority", selfReported: "Checklist marks are self-reported. No documents are uploaded or verified.",
+    createReport: "Create mock summary and readiness report", generating: "Preparing report…", report: "Service readiness report",
+    summary: "Mock application summary", nextAction: "Recommended next action", missingAnswers: "Information still needed",
+    missingDocuments: "Documents still to prepare", allRecorded: "All recorded questions answered", noDocuments: "No document items are recorded.",
+    sourceReview: "Source review required", moreInfo: "More information needed", mismatch: "Review official criteria",
+    ready: "Ready for official review", reportNotice: "This is preparation guidance, not an eligibility decision or government application.",
+    copy: "Copy summary", copied: "Summary copied", close: "Close journey", noQuestions: "This scheme has no verified screening questions in this catalogue. Use the official source.",
+    translationNote: "Translated question or document labels could not be loaded; the source wording is shown.", notAnswered: "Not answered", yes: "Yes", no: "No", unsure: "Not sure",
+    questionsAnswered: "questions answered", prepared: "Marked prepared", toPrepare: "To prepare", mismatchExplanation: "One or more answers may not match the recorded screening criteria. Confirm the rule with the department.",
+    speakQuestion: "Listen to question", speakAnswer: "Speak answer", stopAnswer: "Stop recording", transcribing: "Transcribing…", heard: "Heard", reviewTranscript: "Review the transcript, then choose an answer.",
+    noMissingDocuments: "No unchecked required documents", recordReviewed: "Source reviewed", verifiedOn: "Last verified",
+  },
+  Hindi: {
+    eyebrow: "आवाज़ से सेवा यात्रा", start: "इस सेवा की तैयारी करें", title: "मार्गदर्शित सेवा तैयारी",
+    welcome: "अपनी ज़रूरत बोलें या लिखें। योजना रिकॉर्ड मिलने पर उसके जाँच प्रश्नों के उत्तर दें।",
+    intro: "केवल रिकॉर्ड किए गए जाँच प्रश्नों के उत्तर दें। पहचान या बैंक नंबर न लिखें।", questions: "आगे के प्रश्न",
+    documents: "व्यक्तिगत दस्तावेज़ सूची", required: "इस योजना रिकॉर्ड में आवश्यक", conditional: "इस रिकॉर्ड में शर्तों के अनुसार",
+    confirm: "विभाग से पुष्टि करें", selfReported: "सूची पर निशान आपकी जानकारी पर आधारित हैं। दस्तावेज़ अपलोड या सत्यापित नहीं होते।",
+    createReport: "मॉक सारांश और तैयारी रिपोर्ट बनाएँ", generating: "रिपोर्ट तैयार हो रही है…", report: "सेवा तैयारी रिपोर्ट",
+    summary: "मॉक आवेदन सारांश", nextAction: "सुझाया गया अगला कदम", missingAnswers: "अभी आवश्यक जानकारी",
+    missingDocuments: "तैयार किए जाने वाले दस्तावेज़", allRecorded: "सभी रिकॉर्ड किए गए प्रश्नों के उत्तर मिले", noDocuments: "रिकॉर्ड में दस्तावेज़ सूची नहीं है।",
+    sourceReview: "स्रोत की समीक्षा आवश्यक", moreInfo: "और जानकारी चाहिए", mismatch: "आधिकारिक मानदंड जाँचें",
+    ready: "आधिकारिक जाँच के लिए तैयार", reportNotice: "यह तैयारी में मदद है, पात्रता का निर्णय या सरकारी आवेदन नहीं।",
+    copy: "सारांश कॉपी करें", copied: "सारांश कॉपी हुआ", close: "यात्रा बंद करें", noQuestions: "इस सूची में इस योजना के सत्यापित जाँच प्रश्न नहीं हैं। आधिकारिक स्रोत देखें।",
+    translationNote: "अनुवादित प्रश्न या दस्तावेज़ नाम लोड नहीं हुए; मूल भाषा दिखाई गई है।", notAnswered: "उत्तर नहीं दिया", yes: "हाँ", no: "नहीं", unsure: "पता नहीं",
+    questionsAnswered: "प्रश्नों के उत्तर मिले", prepared: "तैयार के रूप में चिह्नित", toPrepare: "तैयार करना है", mismatchExplanation: "एक या अधिक उत्तर रिकॉर्ड किए गए मानदंडों से मेल नहीं खा सकते। विभाग से नियम की पुष्टि करें।",
+    speakQuestion: "प्रश्न सुनें", speakAnswer: "बोलकर उत्तर दें", stopAnswer: "रिकॉर्डिंग रोकें", transcribing: "आवाज़ लिखी जा रही है…", heard: "सुना गया", reviewTranscript: "लिखे गए उत्तर को देखें, फिर अपना विकल्प चुनें।",
+    noMissingDocuments: "कोई आवश्यक दस्तावेज़ बाकी नहीं", recordReviewed: "स्रोत की समीक्षा हुई", verifiedOn: "अंतिम समीक्षा",
+  },
+  Telugu: {
+    eyebrow: "వాయిస్ ద్వారా సేవా ప్రయాణం", start: "ఈ సేవకు సిద్ధం కావాలి", title: "మార్గదర్శిత సేవా సిద్ధత",
+    welcome: "మీ అవసరాన్ని మాట్లాడండి లేదా టైప్ చేయండి. పథక రికార్డు దొరికితే దాని తనిఖీ ప్రశ్నలకు సమాధానం ఇవ్వండి.",
+    intro: "రికార్డులో ఉన్న తనిఖీ ప్రశ్నలకు మాత్రమే సమాధానం ఇవ్వండి. గుర్తింపు లేదా బ్యాంకు నంబర్లు ఇవ్వకండి.", questions: "తదుపరి ప్రశ్నలు",
+    documents: "వ్యక్తిగత పత్రాల జాబితా", required: "ఈ పథక రికార్డులో అవసరం", conditional: "ఈ రికార్డులో షరతులతో",
+    confirm: "సంబంధిత అధికారితో నిర్ధారించండి", selfReported: "ఈ గుర్తులు మీ స్వీయ ప్రకటన మాత్రమే. పత్రాలు అప్‌లోడ్ లేదా ధృవీకరణ కావు.",
+    createReport: "మాక్ సారాంశం, సిద్ధత నివేదిక తయారు చేయండి", generating: "నివేదిక తయారవుతోంది…", report: "సేవా సిద్ధత నివేదిక",
+    summary: "మాక్ దరఖాస్తు సారాంశం", nextAction: "తదుపరి సూచించిన చర్య", missingAnswers: "ఇంకా అవసరమైన సమాచారం",
+    missingDocuments: "సిద్ధం చేయాల్సిన పత్రాలు", allRecorded: "రికార్డులోని అన్ని ప్రశ్నలకు సమాధానం ఇచ్చారు", noDocuments: "రికార్డులో పత్రాల జాబితా లేదు.",
+    sourceReview: "మూలాన్ని సమీక్షించాలి", moreInfo: "మరింత సమాచారం అవసరం", mismatch: "అధికారిక ప్రమాణాలను పరిశీలించండి",
+    ready: "అధికారిక పరిశీలనకు సిద్ధం", reportNotice: "ఇది సిద్ధతకు మార్గదర్శకం మాత్రమే; అర్హత నిర్ణయం లేదా ప్రభుత్వ దరఖాస్తు కాదు.",
+    copy: "సారాంశాన్ని కాపీ చేయండి", copied: "సారాంశం కాపీ అయింది", close: "ప్రయాణాన్ని మూసివేయండి", noQuestions: "ఈ జాబితాలో ఈ పథకానికి ధృవీకరించిన తనిఖీ ప్రశ్నలు లేవు. అధికారిక మూలాన్ని చూడండి.",
+    translationNote: "అనువదించిన ప్రశ్నలు లేదా పత్రాల పేర్లు లోడ్ కాలేదు; మూల పదాలు చూపిస్తున్నాం.", notAnswered: "సమాధానం ఇవ్వలేదు", yes: "అవును", no: "కాదు", unsure: "తెలియదు",
+    questionsAnswered: "ప్రశ్నలకు సమాధానం ఇచ్చారు", prepared: "సిద్ధంగా గుర్తించారు", toPrepare: "సిద్ధం చేయాలి", mismatchExplanation: "ఒకటి లేదా అంతకంటే ఎక్కువ సమాధానాలు నమోదు చేసిన తనిఖీ ప్రమాణాలకు సరిపోకపోవచ్చు. శాఖతో నిర్ధారించండి.",
+    speakQuestion: "ప్రశ్న వినండి", speakAnswer: "మాట్లాడి సమాధానం ఇవ్వండి", stopAnswer: "రికార్డింగ్ ఆపండి", transcribing: "మాటలను లిప్యంతరీకరిస్తోంది…", heard: "విన్నది", reviewTranscript: "లిప్యంతరీకరణను చూసి, తర్వాత మీ సమాధానాన్ని ఎంచుకోండి.",
+    noMissingDocuments: "తనిఖీ చేయని అవసరమైన పత్రాలు లేవు", recordReviewed: "మూలం సమీక్షించబడింది", verifiedOn: "చివరి సమీక్ష",
+  },
+};
+const JOURNEY_QUESTION_FALLBACKS = {
+  Hindi: {
+    "pm-kisan": {
+      cultivableLand: "क्या खेती योग्य भूमि किसान परिवार के किसी सदस्य के नाम दर्ज है?",
+      exclusionCategory: "क्या परिवार का कोई सदस्य PM-KISAN की आधिकारिक अपवर्जन श्रेणी में आता है?",
+    },
+    pmuy: {
+      adultWoman: "क्या आवेदक महिला हैं?", age18: "क्या आवेदक की आयु 18 वर्ष या अधिक है?",
+      existingLpg: "क्या परिवार में पहले से LPG कनेक्शन है?", poorHousehold: "क्या परिवार आधिकारिक पात्र गरीब परिवार की शर्त पूरी करता है?",
+    },
+  },
+  Telugu: {
+    "pm-kisan": {
+      cultivableLand: "సాగు భూమి రైతు కుటుంబ సభ్యుడి పేరుతో నమోదు అయిందా?",
+      exclusionCategory: "కుటుంబ సభ్యుల్లో ఎవరైనా PM-KISAN అధికారిక మినహాయింపు వర్గంలో ఉన్నారా?",
+    },
+    pmuy: {
+      adultWoman: "దరఖాస్తుదారు మహిళా?", age18: "దరఖాస్తుదారుకు 18 సంవత్సరాలు లేదా అంతకంటే ఎక్కువ వయస్సు ఉందా?",
+      existingLpg: "కుటుంబంలో ఇప్పటికే LPG కనెక్షన్ ఉందా?", poorHousehold: "కుటుంబం అధికారిక అర్హ పేద కుటుంబ ప్రమాణాన్ని తీరుస్తుందా?",
+    },
+  },
+};
 
 const CATEGORY_LABELS = {
   Hindi: { Agriculture: "कृषि", Healthcare: "स्वास्थ्य", "Women and Family Welfare": "महिला एवं परिवार कल्याण", Housing: "आवास", Education: "शिक्षा", "Financial Inclusion": "वित्तीय समावेशन", "Business and Livelihood": "व्यवसाय और आजीविका", "Skills and Livelihood": "कौशल और आजीविका", Energy: "ऊर्जा", "Agriculture and Pension": "कृषि और पेंशन" },
@@ -104,10 +198,9 @@ const SCHEME_SUMMARIES = {
 const categoryLabel = (category, language) => CATEGORY_LABELS[language]?.[category] || category;
 const schemeSummary = (scheme, language) => SCHEME_SUMMARIES[language]?.[scheme.id] || scheme.description || scheme.benefit;
 
-async function api(path, { token, ...options } = {}) {
+async function api(path, options = {}) {
   const headers = new Headers(options.headers || {});
   if (options.body && !(options.body instanceof FormData)) headers.set("Content-Type", "application/json");
-  if (token) headers.set("Authorization", `Bearer ${token}`);
   let response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
@@ -156,6 +249,7 @@ function App() {
   const [notice, setNotice] = useState("");
   const [chatMessages, setChatMessages] = useState(() => initialChat(initialLanguage()));
   const [chatInput, setChatInput] = useState("");
+  const [journeySchemeId, setJourneySchemeId] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
   const [voiceError, setVoiceError] = useState("");
@@ -228,6 +322,7 @@ function App() {
   const savedSchemes = useMemo(() => schemes.filter((scheme) => savedSchemeIds.includes(scheme.id)), [schemes, savedSchemeIds]);
   const currentChecklist = schemes.find((scheme) => scheme.id === checklistScheme) || schemes[0];
   const currentEligibility = schemes.find((scheme) => scheme.id === eligibilityScheme) || schemes[0];
+  const journeyScheme = schemes.find((scheme) => scheme.id === journeySchemeId);
 
   useEffect(() => {
     const target = currentChecklist;
@@ -287,12 +382,62 @@ function App() {
     setNotice("");
     try {
       const data = await api("/api/chat", { method: "POST", body: JSON.stringify({ message, language, history: chatMessages.slice(-6) }) });
-      setChatMessages([...nextMessages, { role: "assistant", text: data.answer, sources: data.sources || [], mode: data.mode }]);
+      setChatMessages([...nextMessages, { role: "assistant", text: data.answer, sources: data.sources || [], schemeIds: data.schemeIds || [], mode: data.mode }]);
     } catch (requestError) {
       setNotice(requestError.message);
       setChatMessages(nextMessages);
     } finally { setChatLoading(false); }
   };
+  const startBackendRecording = async () => {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      setVoiceError("Speech input is not available in this browser. Try a current version of Safari, Chrome, or Edge.");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+      audioChunksRef.current = [];
+      const supported = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].find((type) => MediaRecorder.isTypeSupported(type));
+      const recorder = supported ? new MediaRecorder(stream, { mimeType: supported }) : new MediaRecorder(stream);
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (event) => { if (event.data.size) audioChunksRef.current.push(event.data); };
+      recorder.onerror = () => {
+        setVoiceError("Recording failed. Please try again.");
+        setListening(false);
+        stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+        recorderRef.current = null;
+      };
+      recorder.onstop = async () => {
+        setListening(false);
+        const blob = new Blob(audioChunksRef.current, { type: recorder.mimeType });
+        if (!blob.size) { setVoiceError("No audio recorded. Please try again."); return; }
+        const extension = recorder.mimeType.includes("mp4") ? "mp4" : recorder.mimeType.includes("ogg") ? "ogg" : "webm";
+        const form = new FormData();
+        form.append("audio", blob, `recording.${extension}`);
+        form.append("language", language);
+        setTranscribing(true);
+        try {
+          const data = await api("/api/transcribe", { method: "POST", body: form });
+          setChatInput((previous) => previous ? `${previous} ${data.text}` : data.text);
+        } catch (requestError) { setVoiceError(requestError.message); }
+        finally {
+          setTranscribing(false);
+          stream.getTracks().forEach((track) => track.stop());
+          if (streamRef.current === stream) streamRef.current = null;
+          if (recorderRef.current === recorder) recorderRef.current = null;
+        }
+      };
+      recorder.start();
+      setListening(true);
+    } catch (requestError) {
+      setVoiceError(requestError.name === "NotAllowedError" ? "Microphone permission denied. Allow microphone access and try again." : "Unable to access the microphone. Check your device and try again.");
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+      recorderRef.current = null;
+    }
+  };
+
   const startRecording = async () => {
     setVoiceError("");
     const BrowserRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -308,11 +453,16 @@ function App() {
         else setVoiceError("No speech was detected. Please speak clearly and try again.");
       };
       recognition.onerror = (event) => {
+        const fallbackErrors = ["service-not-allowed", "language-not-supported", "network"];
+        if (fallbackErrors.includes(event.error)) {
+          recognition.onend = null;
+          recognitionRef.current = null;
+          setListening(false);
+          startBackendRecording();
+          return;
+        }
         const messages = {
           "not-allowed": "Allow microphone and speech recognition access in your browser, then try again.",
-          "service-not-allowed": "The browser speech service is unavailable. Try again later or use backend transcription.",
-          "language-not-supported": `Speech recognition is unavailable for ${language} in this browser.`,
-          network: "The browser speech service could not connect. Check your internet connection and try again.",
         };
         setVoiceError(messages[event.error] || "Speech recognition failed. Please try again.");
         setListening(false);
@@ -331,49 +481,7 @@ function App() {
         recognitionRef.current = null;
       }
     }
-    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-      setVoiceError("Speech input is not available in this browser. Try a current version of Safari, Chrome, or Edge.");
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      streamRef.current = stream;
-      audioChunksRef.current = [];
-      const supported = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].find((type) => MediaRecorder.isTypeSupported(type));
-      const recorder = supported ? new MediaRecorder(stream, { mimeType: supported }) : new MediaRecorder(stream);
-      recorderRef.current = recorder;
-      recorder.ondataavailable = (event) => { if (event.data.size) audioChunksRef.current.push(event.data); };
-      recorder.onerror = () => {
-        setVoiceError("Recording failed. Please try again.");
-        setListening(false);
-        stream.getTracks().forEach((track) => track.stop());
-      };
-      recorder.onstop = async () => {
-        setListening(false);
-        const blob = new Blob(audioChunksRef.current, { type: recorder.mimeType });
-        if (!blob.size) { setVoiceError("No audio recorded. Please try again."); return; }
-        const extension = recorder.mimeType.includes("mp4") ? "mp4" : recorder.mimeType.includes("ogg") ? "ogg" : "webm";
-        const form = new FormData();
-        form.append("audio", blob, `recording.${extension}`);
-        form.append("language", language);
-        setTranscribing(true);
-        try {
-          const data = await api("/api/transcribe", { method: "POST", body: form });
-          setChatInput((previous) => previous ? `${previous} ${data.text}` : data.text);
-        } catch (requestError) { setVoiceError(requestError.message); }
-        finally {
-          setTranscribing(false);
-          streamRef.current?.getTracks().forEach((track) => track.stop());
-          streamRef.current = null;
-        }
-      };
-      recorder.start();
-      setListening(true);
-    } catch (requestError) {
-      setVoiceError(requestError.name === "NotAllowedError" ? "Microphone permission denied. Allow microphone access and try again." : "Unable to access the microphone. Check your device and try again.");
-      streamRef.current?.getTracks().forEach((track) => track.stop());
-      streamRef.current = null;
-    }
+    await startBackendRecording();
   };
   const stopRecording = () => {
     if (recognitionRef.current) {
@@ -471,7 +579,7 @@ function App() {
 
         {view === "saved" && <section className="workspace"><SectionTitle eyebrow={t.savedSchemes.toLocaleUpperCase()} title={t.savedSchemes} description={t.localOnly} />{savedSchemes.length ? <div className="scheme-grid">{savedSchemes.map((scheme) => <SchemeCard key={scheme.id} scheme={scheme} t={t} language={language} isSaved onView={() => setSelectedScheme(scheme)} onSave={() => saveScheme(scheme)} />)}</div> : <div className="empty-state"><p>{t.none}</p><button className="button-primary" onClick={() => setView("discover")}>{t.discover}</button></div>}</section>}
 
-        {view === "assistant" && <section className="workspace chat-workspace"><SectionTitle eyebrow="SCHEME GUIDANCE" title={t.assistant} description={t.verify} /><div className="chat-container"><div className="chat-heading"><span className="assistant-avatar" aria-hidden="true">✦</span><div><h2>BhashaSathi</h2><p>{t.languageResponse}: {language}</p></div></div><div className="chat-messages" aria-live="polite">{chatMessages.length === 0 && <div className="chat-welcome"><h3>Namaste! నమస్కారం!</h3><p>Ask about eligibility, benefits, documents, or how to apply.</p><div className="prompt-chips">{["What schemes may help a farmer?", "What documents does PM Ujjwala need?", "Compare PM-KISAN and PM Fasal Bima"].map((prompt) => <button key={prompt} onClick={() => setChatInput(prompt)}>{prompt}</button>)}</div></div>}{chatMessages.map((message, index) => <article className={`chat-message ${message.role}`} key={`${index}-${message.role}`}><strong>{message.role === "user" ? t.you : "BhashaSathi"}</strong><div className="chat-response"><ReactMarkdown remarkPlugins={[remarkGfm]}>{message.text}</ReactMarkdown></div>{message.role === "assistant" && <div className="message-tools"><button type="button" className="button-quiet" onClick={() => speaking === index ? stopSpeaking() : speak(message.text, index)}>{speaking === index ? `⏹ ${t.speaking}` : `🔊 ${t.listen}`}</button>{message.mode === "database-fallback" && <span className="fallback-label">{t.aiUnavailable}</span>}<button className="button-quiet" onClick={() => { setFeedback({ type: "helpful", message: "This answer was helpful." }); setNotice(t.helpful); }}>{t.helpful}</button><button className="button-quiet" onClick={() => setFeedback({ type: "incorrect-information", message: "" })}>{t.incorrect}</button></div>}</article>)}{chatLoading && <div className="chat-message assistant"><p>{t.thinking}</p></div>}</div>{voiceError && <p className="field-error" role="alert">{voiceError}</p>}<form className="chat-input-area" onSubmit={sendChat}><label className="sr-only" htmlFor="chat-input">{t.askPlaceholder}</label><input id="chat-input" value={chatInput} onChange={(event) => setChatInput(event.target.value)} placeholder={t.askPlaceholder} disabled={chatLoading || transcribing} /><button type="button" className="button-secondary" onClick={() => listening ? stopRecording() : startRecording()} disabled={chatLoading || transcribing}>{listening ? `⏹ ${t.stop}` : `🎙 ${t.mic}`}</button><button type="submit" className="button-primary" disabled={chatLoading || transcribing || !chatInput.trim()}>{transcribing ? t.transcribing : t.send}</button></form><p className="voice-privacy-note">{t.speechNotice}</p>{transcribing && <p className="loading-line">{t.transcribing}</p>}</div><FeedbackForm feedback={feedback} setFeedback={setFeedback} onSubmit={submitFeedback} t={t} /></section>}
+        {view === "assistant" && <section className="workspace chat-workspace"><SectionTitle eyebrow={JOURNEY_COPY[language].eyebrow} title={t.assistant} description={t.actionAssistant} /><div className="chat-container"><div className="chat-heading"><span className="assistant-avatar" aria-hidden="true">✦</span><div><h2>BhashaSathi</h2><p>{t.languageResponse}: {language}</p></div></div><div className="chat-messages" aria-live="polite">{chatMessages.length === 0 && <div className="chat-welcome"><h3>Namaste! నమస్కారం!</h3><p>{JOURNEY_COPY[language].welcome}</p><div className="prompt-chips">{["I am a farmer in Telangana. Help me understand the PM-KISAN service.", "What do I need to prepare before applying for PM Ujjwala?", "I need help with a government scheme. Ask only what you need."].map((prompt) => <button key={prompt} onClick={() => setChatInput(prompt)}>{prompt}</button>)}</div></div>}{chatMessages.map((message, index) => <article className={`chat-message ${message.role}`} key={`${index}-${message.role}`}><strong>{message.role === "user" ? t.you : "BhashaSathi"}</strong><div className="chat-response"><ReactMarkdown remarkPlugins={[remarkGfm]}>{message.text}</ReactMarkdown></div>{message.role === "assistant" && <>{Array.isArray(message.schemeIds) && message.schemeIds.length > 0 && <div className="message-journey-actions"><span>{JOURNEY_COPY[language].nextAction}</span>{message.schemeIds.slice(0, 3).map((schemeId) => { const match = schemes.find((scheme) => scheme.id === schemeId); return match ? <button type="button" className="button-secondary" key={schemeId} onClick={() => setJourneySchemeId(schemeId)}>{JOURNEY_COPY[language].start}: {match.name}</button> : null; })}</div>}<div className="message-tools"><button type="button" className="button-quiet" onClick={() => speaking === index ? stopSpeaking() : speak(message.text, index)}>{speaking === index ? `⏹ ${t.speaking}` : `🔊 ${t.listen}`}</button>{message.mode === "database-fallback" && <span className="fallback-label">{t.aiUnavailable}</span>}<button className="button-quiet" onClick={() => { setFeedback({ type: "helpful", message: "This answer was helpful." }); setNotice(t.helpful); }}>{t.helpful}</button><button className="button-quiet" onClick={() => setFeedback({ type: "incorrect-information", message: "" })}>{t.incorrect}</button></div></>}</article>)}{chatLoading && <div className="chat-message assistant"><p>{t.thinking}</p></div>}</div>{voiceError && <p className="field-error" role="alert">{voiceError}</p>}<form className="chat-input-area" onSubmit={sendChat}><label className="sr-only" htmlFor="chat-input">{t.askPlaceholder}</label><input id="chat-input" value={chatInput} onChange={(event) => setChatInput(event.target.value)} placeholder={t.askPlaceholder} disabled={chatLoading || transcribing} /><button type="button" className="button-primary voice-first-button" onClick={() => listening ? stopRecording() : startRecording()} disabled={chatLoading || transcribing}>{listening ? `⏹ ${t.stop}` : `🎙 ${t.mic}`}</button><button type="submit" className="button-secondary" disabled={chatLoading || transcribing || !chatInput.trim()}>{transcribing ? t.transcribing : t.send}</button></form><p className="voice-privacy-note">{t.speechNotice}</p>{transcribing && <p className="loading-line">{t.transcribing}</p>}</div>{journeyScheme && <ServiceJourney key={journeyScheme.id} scheme={journeyScheme} language={language} onClose={() => setJourneySchemeId("")} />}<FeedbackForm feedback={feedback} setFeedback={setFeedback} onSubmit={submitFeedback} t={t} /></section>}
 
 
 
@@ -481,6 +589,276 @@ function App() {
       <footer className="site-footer"><div><strong>{t.appTitle}</strong><p>{t.footer}</p></div><a href="https://www.myscheme.gov.in/" target="_blank" rel="noreferrer">myScheme ↗</a><a href="https://www.india.gov.in/" target="_blank" rel="noreferrer">National Portal of India ↗</a></footer>
     </div>
   );
+}
+
+function ServiceJourney({ scheme, language, onClose }) {
+  const copy = JOURNEY_COPY[language] || JOURNEY_COPY.English;
+  const [answers, setAnswers] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(`bhashasathi-journey-answers-${scheme.id}`) || "{}"); }
+    catch { return {}; }
+  });
+  const [checkedDocs, setCheckedDocs] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(`bhashasathi-journey-docs-${scheme.id}`) || "[]"); }
+    catch { return []; }
+  });
+  const [translationState, setTranslationState] = useState(null);
+  const [failedTranslationLanguage, setFailedTranslationLanguage] = useState("");
+  const [assessment, setAssessment] = useState(null);
+  const [assessmentLoading, setAssessmentLoading] = useState(false);
+  const [assessmentError, setAssessmentError] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [recordingQuestionId, setRecordingQuestionId] = useState("");
+  const [transcribingQuestionId, setTranscribingQuestionId] = useState("");
+  const [questionTranscripts, setQuestionTranscripts] = useState({});
+  const [voiceError, setVoiceError] = useState("");
+  const panelRef = useRef(null);
+  const voiceRecorderRef = useRef(null);
+  const voiceStreamRef = useRef(null);
+  const voiceChunksRef = useRef([]);
+  const questions = scheme.eligibilityQuestions || [];
+  const documents = scheme.documentChecklist || [];
+  const translation = translationState?.language === language ? translationState.data : null;
+  const translationFailed = failedTranslationLanguage === language;
+
+  useEffect(() => {
+    panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
+  useEffect(() => () => {
+    window.speechSynthesis?.cancel();
+    if (voiceRecorderRef.current && voiceRecorderRef.current.state !== "inactive") {
+      voiceRecorderRef.current.ondataavailable = null;
+      voiceRecorderRef.current.onstop = null;
+      voiceRecorderRef.current.onerror = null;
+      voiceRecorderRef.current.stop();
+    }
+    voiceStreamRef.current?.getTracks().forEach((track) => track.stop());
+  }, []);
+
+  useEffect(() => {
+    if (language === "English") return undefined;
+    let cancelled = false;
+    api(`/api/schemes/${encodeURIComponent(scheme.id)}/translation`, {
+      method: "POST",
+      body: JSON.stringify({ language }),
+    }).then((data) => {
+      if (!cancelled) {
+        setTranslationState({ language, data: data.translation });
+        setFailedTranslationLanguage("");
+      }
+    }).catch(() => {
+      if (!cancelled) setFailedTranslationLanguage(language);
+    });
+    return () => { cancelled = true; };
+  }, [scheme.id, language]);
+
+  const questionLabel = (question) => translation?.eligibilityQuestions?.find((item) => item.id === question.id)?.label
+    || JOURNEY_QUESTION_FALLBACKS[language]?.[scheme.id]?.[question.id]
+    || question.label;
+  const documentLabel = (document, index) => translation?.documents?.[index] || document.label;
+  const missingAnswers = questions.filter((question) => !["yes", "no"].includes(answers[question.id]));
+  const missingDocuments = documents.filter((document) => document.mandatory === true && !checkedDocs.includes(document.id));
+  const answeredCount = questions.length - missingAnswers.length;
+  const readiness = !assessment
+    ? null
+    : scheme.reviewStatus !== "verified" || questions.length === 0
+      ? "sourceReview"
+      : assessment.status === "does-not-appear-eligible"
+        ? "mismatch"
+        : missingAnswers.length || missingDocuments.length
+          ? "moreInfo"
+          : "ready";
+  const readinessText = readiness ? copy[readiness] : "";
+  const answerLabel = (answer) => answer === "yes" ? copy.yes : answer === "no" ? copy.no : answer === "unknown" ? copy.unsure : copy.notAnswered;
+
+  const updateAnswer = (questionId, value) => {
+    const next = { ...answers, [questionId]: value };
+    setAnswers(next);
+    localStorage.setItem(`bhashasathi-journey-answers-${scheme.id}`, JSON.stringify(next));
+    setAssessment(null);
+    setAssessmentError("");
+  };
+  const toggleDocument = (documentId, checked) => {
+    const next = checked ? [...new Set([...checkedDocs, documentId])] : checkedDocs.filter((id) => id !== documentId);
+    setCheckedDocs(next);
+    localStorage.setItem(`bhashasathi-journey-docs-${scheme.id}`, JSON.stringify(next));
+    setAssessment(null);
+  };
+  const createReport = async () => {
+    setAssessmentLoading(true);
+    setAssessmentError("");
+    try {
+      const data = await api("/api/eligibility/check", {
+        method: "POST",
+        body: JSON.stringify({ schemeId: scheme.id, answers }),
+      });
+      setAssessment(data.result);
+    } catch (requestError) {
+      setAssessmentError(requestError.message);
+    } finally {
+      setAssessmentLoading(false);
+    }
+  };
+
+  const summaryText = [
+    `${copy.summary}: ${scheme.name}`,
+    `${copy.report}: ${readinessText || copy.moreInfo}`,
+    ...questions.map((question) => `${questionLabel(question)} — ${answerLabel(answers[question.id])}`),
+    `${copy.missingAnswers}: ${missingAnswers.length ? missingAnswers.map(questionLabel).join("; ") : copy.allRecorded}`,
+    ...documents.map((document, index) => `${documentLabel(document, index)} — ${checkedDocs.includes(document.id) ? copy.prepared : copy.toPrepare}`),
+    `${copy.missingDocuments}: ${missingDocuments.length ? missingDocuments.map((document) => documentLabel(document, documents.indexOf(document))).join("; ") : copy.noMissingDocuments}`,
+    `${scheme.reviewStatus === "verified" ? copy.recordReviewed : copy.sourceReview}${scheme.lastVerified ? ` · ${copy.verifiedOn}: ${scheme.lastVerified}` : ""}`,
+    `${copy.nextAction}: ${translation?.application || scheme.application}`,
+    `${copy.reportNotice}`,
+    ...(scheme.officialSources?.length ? scheme.officialSources.map((source) => `${source.label}: ${source.url}`) : [scheme.officialWebsite]),
+  ].join("\n");
+
+  const copySummary = async () => {
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setAssessmentError(language === "Hindi" ? "कॉपी नहीं हुआ। रिपोर्ट से पाठ चुनकर कॉपी करें।" : language === "Telugu" ? "కాపీ కాలేదు. నివేదికలోని వచనాన్ని ఎంచుకుని కాపీ చేయండి." : "Copy failed. Select and copy the report text instead.");
+    }
+  };
+  const speakQuestion = (text) => {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+      setVoiceError(language === "Hindi" ? "इस ब्राउज़र में आवाज़ से प्रश्न सुनना उपलब्ध नहीं है।" : language === "Telugu" ? "ఈ బ్రౌజర్‌లో ప్రశ్నను శబ్దంగా వినిపించడం అందుబాటులో లేదు." : "Question playback is unavailable in this browser.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new window.SpeechSynthesisUtterance(text);
+    utterance.lang = LANGUAGE_LOCALES[language];
+    window.speechSynthesis.speak(utterance);
+  };
+  const recordQuestionAnswer = async (questionId) => {
+    setVoiceError("");
+    if (recordingQuestionId === questionId) {
+      voiceRecorderRef.current?.stop();
+      return;
+    }
+    if (recordingQuestionId || transcribingQuestionId) return;
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      setVoiceError(language === "Hindi" ? "इस ब्राउज़र में माइक्रोफ़ोन रिकॉर्डिंग उपलब्ध नहीं है।" : language === "Telugu" ? "ఈ బ్రౌజర్‌లో మైక్రోఫోన్ రికార్డింగ్ అందుబాటులో లేదు." : "Microphone recording is unavailable in this browser.");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      voiceStreamRef.current = stream;
+      voiceChunksRef.current = [];
+      const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].find((type) => MediaRecorder.isTypeSupported(type));
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      voiceRecorderRef.current = recorder;
+      recorder.ondataavailable = (event) => { if (event.data.size) voiceChunksRef.current.push(event.data); };
+      recorder.onerror = () => {
+        setVoiceError(language === "Hindi" ? "रिकॉर्डिंग पूरी नहीं हुई। फिर कोशिश करें।" : language === "Telugu" ? "రికార్డింగ్ పూర్తి కాలేదు. మళ్లీ ప్రయత్నించండి." : "Recording failed. Please try again.");
+        setRecordingQuestionId("");
+      };
+      recorder.onstop = async () => {
+        setRecordingQuestionId("");
+        const blob = new Blob(voiceChunksRef.current, { type: recorder.mimeType || "audio/webm" });
+        if (!blob.size) {
+          setVoiceError(language === "Hindi" ? "आवाज़ नहीं मिली। साफ़ बोलकर फिर कोशिश करें।" : language === "Telugu" ? "మాటలు వినిపించలేదు. స్పష్టంగా మాట్లాడి మళ్లీ ప్రయత్నించండి." : "No speech was detected. Please try again.");
+          voiceStreamRef.current?.getTracks().forEach((track) => track.stop());
+          voiceStreamRef.current = null;
+          return;
+        }
+        const extension = recorder.mimeType.includes("mp4") ? "mp4" : recorder.mimeType.includes("ogg") ? "ogg" : "webm";
+        const form = new FormData();
+        form.append("audio", blob, `journey-answer.${extension}`);
+        form.append("language", language);
+        setTranscribingQuestionId(questionId);
+        try {
+          const result = await api("/api/transcribe", { method: "POST", body: form });
+          setQuestionTranscripts((previous) => ({ ...previous, [questionId]: result.text }));
+        } catch (requestError) {
+          setVoiceError(requestError.message);
+        } finally {
+          setTranscribingQuestionId("");
+          voiceStreamRef.current?.getTracks().forEach((track) => track.stop());
+          voiceStreamRef.current = null;
+        }
+      };
+      recorder.start();
+      setRecordingQuestionId(questionId);
+    } catch (requestError) {
+      setVoiceError(requestError.name === "NotAllowedError"
+        ? language === "Hindi" ? "माइक्रोफ़ोन की अनुमति दें, फिर कोशिश करें।" : language === "Telugu" ? "మైక్రోఫోన్ అనుమతి ఇవ్వండి, తర్వాత మళ్లీ ప్రయత్నించండి." : "Allow microphone access, then try again."
+        : language === "Hindi" ? "माइक्रोफ़ोन नहीं खुला। डिवाइस सेटिंग जाँचें।" : language === "Telugu" ? "మైక్రోఫోన్ తెరవలేదు. పరికర సెట్టింగ్‌లను చూడండి." : "Could not open the microphone. Check your device settings.");
+      voiceStreamRef.current?.getTracks().forEach((track) => track.stop());
+      voiceStreamRef.current = null;
+    }
+  };
+
+  return <section className="journey-panel" id="service-journey" ref={panelRef} aria-labelledby="journey-title">
+    <div className="journey-panel-header">
+      <div><span className="eyebrow">{copy.eyebrow}</span><h2 id="journey-title">{copy.title}</h2><p>{scheme.name} · {copy.intro}</p></div>
+      <button type="button" className="button-quiet" onClick={onClose}>{copy.close} ×</button>
+    </div>
+    <ol className="journey-progress" aria-label={copy.title}>
+      <li className="journey-current">{copy.questions}</li><li>{copy.documents}</li><li>{copy.summary}</li><li>{copy.report}</li>
+    </ol>
+    {translationFailed && <p className="source-callout warning">{copy.translationNote}</p>}
+    <section className="journey-section" aria-labelledby="journey-questions-title">
+      <h3 id="journey-questions-title">{copy.questions}</h3>
+      {questions.length ? <>
+        <p className="journey-progress-copy">{answeredCount}/{questions.length} {copy.questionsAnswered}</p>
+        <div className="journey-question-list">{questions.map((question) => <fieldset className="journey-question" key={question.id}>
+          <legend>{questionLabel(question)}</legend>
+          <div className="journey-question-tools">
+            <button type="button" className="button-quiet" onClick={() => speakQuestion(questionLabel(question))}>🔊 {copy.speakQuestion}</button>
+            <button type="button" className="button-secondary" onClick={() => recordQuestionAnswer(question.id)} disabled={Boolean(transcribingQuestionId) || Boolean(recordingQuestionId && recordingQuestionId !== question.id)}>
+              {recordingQuestionId === question.id ? `⏹ ${copy.stopAnswer}` : transcribingQuestionId === question.id ? copy.transcribing : `🎙 ${copy.speakAnswer}`}
+            </button>
+          </div>
+          {questionTranscripts[question.id] && <p className="journey-transcript" aria-live="polite"><strong>{copy.heard}:</strong> {questionTranscripts[question.id]} <small>{copy.reviewTranscript}</small></p>}
+          <div className="radio-row">{[["yes", copy.yes], ["no", copy.no], ["unknown", copy.unsure]].map(([value, label]) => <label key={value}>
+            <input type="radio" name={`journey-${scheme.id}-${question.id}`} value={value} checked={answers[question.id] === value} onChange={() => updateAnswer(question.id, value)} />{label}
+          </label>)}</div>
+        </fieldset>)}</div>
+      </> : <p className="inline-info">{copy.noQuestions}</p>}
+      {voiceError && <p className="field-error" role="alert">{voiceError}</p>}
+    </section>
+    <section className="journey-section" aria-labelledby="journey-documents-title">
+      <h3 id="journey-documents-title">{copy.documents}</h3>
+      {documents.length ? <ul className="journey-document-list">{documents.map((document, index) => <li key={document.id}>
+        <label><input type="checkbox" checked={checkedDocs.includes(document.id)} onChange={(event) => toggleDocument(document.id, event.target.checked)} />
+          <span><strong>{documentLabel(document, index)}</strong><small>{document.mandatory === true ? copy.required : document.mandatory === false ? copy.conditional : copy.confirm}</small></span>
+        </label>
+      </li>)}</ul> : <p className="inline-info">{copy.noDocuments}</p>}
+      <p className="journey-disclaimer">{copy.selfReported}</p>
+    </section>
+    <button type="button" className="button-primary" onClick={createReport} disabled={assessmentLoading}>
+      {assessmentLoading ? copy.generating : copy.createReport}
+    </button>
+    {assessmentError && <p className="field-error" role="alert">{assessmentError}</p>}
+    {assessment && <div className="journey-report" aria-live="polite">
+      <section className={`journey-result ${readiness || "moreInfo"}`}>
+        <span className="eyebrow">{copy.report}</span><h3>{readinessText}</h3>
+        <p>{language === "English" ? assessment.reason : assessment.status === "does-not-appear-eligible" ? copy.mismatchExplanation : copy.reportNotice}</p>
+        <p>{copy.reportNotice}</p>
+        <p>{scheme.reviewStatus === "verified" ? `${copy.recordReviewed}${scheme.lastVerified ? ` · ${copy.verifiedOn}: ${scheme.lastVerified}` : ""}` : copy.sourceReview}</p>
+      </section>
+      <div className="journey-summary">
+        <div className="journey-summary-heading"><h3>{copy.summary}</h3><button type="button" className="button-secondary" onClick={copySummary}>{copied ? copy.copied : copy.copy}</button></div>
+        <p><strong>{scheme.name}</strong></p>
+        <h4>{copy.missingAnswers}</h4>
+        {missingAnswers.length ? <ul>{missingAnswers.map((question) => <li key={question.id}>{questionLabel(question)}</li>)}</ul> : <p>{copy.allRecorded}</p>}
+        <h4>{copy.missingDocuments}</h4>
+        {missingDocuments.length ? <ul>{missingDocuments.map((document) => <li key={document.id}>{documentLabel(document, documents.indexOf(document))}</li>)}</ul> : <p>{copy.noMissingDocuments}</p>}
+        <h4>{copy.nextAction}</h4><p>{translation?.application || scheme.application}</p>
+        <h4>{tText(language, "official")}</h4>
+        {(scheme.officialSources || []).map((source) => <p key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a>{source.checkedOn ? <small> · {copy.verifiedOn}: {source.checkedOn}</small> : null}</p>)}
+        {!scheme.officialSources?.length && <p><a href={scheme.officialWebsite} target="_blank" rel="noreferrer">{scheme.officialWebsite} ↗</a></p>}
+        <p className="journey-disclaimer">{copy.reportNotice}</p>
+      </div>
+    </div>}
+  </section>;
+}
+
+function tText(language, key) {
+  return COPY[language]?.[key] || COPY.English[key];
 }
 
 function SectionTitle({ eyebrow, title, description }) {

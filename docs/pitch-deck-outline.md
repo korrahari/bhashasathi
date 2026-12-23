@@ -1,48 +1,55 @@
 # BhashaSathi pitch deck outline
 
-This outline is ready to transfer into the final PowerPoint after a presentation authoring runtime is available.
-
 ## 1. Cover
 
-**BhashaSathi**
-An accessible guide to Indian government schemes
+**BhashaSathi – Voice-First Citizen Service Navigator**
+
 English · हिंदी · తెలుగు
 
-Visual: a citizen using a phone, with a simple interface motif and ample open space for the title. Treat generated artwork as an illustration.
+## 2. The citizen's problem
 
-## 2. The access problem
+People often need to describe a situation before they know the name of a government service. Dense language, missing details, and unclear document requirements can block the next step.
 
-People need to find schemes, understand requirements, and reach the correct official portal. Language barriers and disconnected information make that path harder. BhashaSathi puts discovery and next steps in one mobile-friendly interface.
+## 3. One complete service journey
 
-## 3. One guided citizen journey
+Speak or type a need → match a catalogue record → answer only configured follow-up questions → prepare a personal document checklist → generate a mock application summary and readiness report → open an official source.
 
-Search by need, view scheme details, check screening questions, prepare a checklist, compare options, then open the official source. A short diagram can show this sequence.
+## 4. Voice is part of the workflow
 
-## 4. Designed for three languages and voice
+Users can speak the initial need and each follow-up answer in English, Hindi, or Telugu. The transcript stays visible for review before the user chooses an answer. The app also reads screening questions and responses aloud where browser speech output is available.
 
-English, Hindi, and Telugu interface copy; browser recording; Whisper transcription; editable transcript; and browser speech output. Scheme translation is marked as AI translation and points users back to the official source.
+## 5. Evidence and uncertainty
 
-## 5. Trust comes from traceable sources
+Each answer is grounded in a scheme record and links to official sources. Unknown answers and unchecked documents remain visible in the report. The assistant does not invent missing rules or claim official eligibility.
 
-The assistant retrieves catalogue content before responding and falls back to that content when AI is unavailable. Scheme records show a source status and review date. Current sample: 12 catalogue records, 2 source-reviewed, 10 needing review.
+## 6. The mock service-readiness file
 
-## 6. Recommendations explain their match
+Show the selected path, recorded question answers, unresolved information, personal checklist state, recommended next action, and official references. The file is a local preparation aid; BhashaSathi does not upload documents or submit a government application.
 
-Basic profile details drive relevance ranking. Eligibility checks use configured scheme questions. Results explain the match and state that the government department makes the final decision.
+## 7. Architecture and safeguards
 
-## 7. The working product
+React and Vite frontend, Express API, structured scheme records, Groq chat and Whisper, browser speech output, and local browser storage. API rate limits, number checks, backend-only secrets, and source review status support safer use.
 
-Show the citizen flows: search, scheme detail, comparison, checklist, saved schemes, and no-login usage.
+## 8. Evaluation plan
 
-## 8. Architecture and safeguards
+The [EY Techathon 7.0 evaluation page](https://www.ey.com/en_in/techathon-7) lists these common criteria:
 
-React and Vite frontend, Express REST API, structured scheme catalogue, JSON store on a persistent disk, optional Groq chat and Whisper, official government sources. Backend-only secrets, request limits, authentication, and sensitive-number rejection protect the service.
+| Criterion | Weight | Evidence to show |
+| --- | ---: | --- |
+| Outcome quality | 25% | Complete a source-supported journey and produce a useful readiness report. |
+| Indian speech performance | 20% | Measure English, Hindi, Telugu, code-mixed speech, and transcript corrections. |
+| Reliability and safe failure | 15% | Show missing answers, unreviewed records, source links, and an unresolved case. |
+| Technical execution | 15% | Explain retrieval, workflow state, browser storage, and service boundaries. |
+| Evidence and evaluation | 10% | Disclose baseline, test conditions, limitations, and failed cases. |
+| Latency and cost | 10% | Record response time and Groq usage for the demonstrated journey. |
+| Billion voices reality test | 5% | Complete an unseen scenario with a language switch or ambiguous answer. |
 
-## 9. What is ready and what comes next
+Demonstrate one full voice journey and report measured results using a reproducible device and audio protocol.
 
-Ready locally: citizen flows, device-local saved progress, grounded fallback, and backend smoke checks. Next: valid Groq credentials, review remaining catalogue records, configure persistent production storage and hosting variables, then validate the deployed site with real browser voice checks.
+## 9. Scope and next milestone
+
+The current guided prototype uses the reviewed PM-KISAN record. The next content step is to confirm the organiser-approved service journey and information pack, then update the record and follow-up rules to match it.
 
 ## 10. Closing
 
-**BhashaSathi helps citizens move from a question to an official next step.**
-Demo: search → language switch → voice question → official source.
+**BhashaSathi helps citizens move from what they need to a source-backed next step.**

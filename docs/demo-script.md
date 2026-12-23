@@ -2,47 +2,53 @@
 
 ## Before recording
 
-- Start the backend and frontend, or confirm that the hosted API responds at `/api/health`.
-- Set a valid backend `GROQ_API_KEY` to demonstrate AI chat, scheme translation, and Whisper transcription. Browser speech recognition may work without that key in supported browsers.
-- Grant microphone access. Test one short English, Hindi, and Telugu clip. Keep the recognized transcript visible and edit it before sending.
-- Use synthetic profile details. Saved schemes and checklist progress are stored only in the current browser.
-- Confirm the specific scheme pages and official links you will open. Ten of the twelve current catalogue records still need source review.
+- Confirm `/api/health` on the hosted API and use the live site at `https://bhashasathi.vercel.app`.
+- Confirm the PM-KISAN record, source links, and reviewed date. Ten of the twelve catalogue records still need a source review.
+- Grant microphone permission and test short English, Hindi, and Telugu clips on the device used for recording.
+- Use only synthetic answers to screening questions. Do not enter or show identity numbers, bank numbers, or real applicant documents.
+- Keep the transcript visible, review it, then choose the yes/no/not-sure answer. The system does not infer or verify a person's identity from speech.
 
 ## Three-minute walkthrough
 
-**0:00–0:20 | Problem and product**
-“BhashaSathi helps people find government scheme information in English, Hindi, and Telugu. It connects each record to an official source and shows when that record still needs review.”
+### 0:00–0:20 | Start with a spoken need
 
-**0:20–0:45 | Search**
-Search for a farmer support need, select the Agriculture category, and open PM-KISAN. Point out the benefit, target group, screening rule, checklist, application steps, review date, and official link. State that the catalogue is a working sample, not a complete national list.
+Choose Telugu or Hindi and speak: “I am a farmer in Telangana. Help me understand the PM-KISAN service.” Show the transcript and submit it. Explain that the user can edit the words before sending.
 
-**0:45–1:10 | Language and voice**
-Switch to Hindi, then Telugu. Open a scheme detail and show the translated fields and translation notice. Record a short question, show the editable transcript, then submit it. Play the answer aloud and stop speech output.
+### 0:20–0:45 | Show the supported pathway
 
-**1:10–1:35 | Recommendations and screening**
-Enter a synthetic farmer profile in Telangana. Explain the recommendation reasons and the disclaimer that a department decides final eligibility. Run the PM-KISAN questions and point out the source link.
+Point out the PM-KISAN answer and its official FAQ and portal links. Select **Prepare for this service**. Explain that a named scheme question uses its own record, not a similar scheme's record.
 
-**1:35–1:55 | Compare and prepare**
-Compare PM-KISAN with PM Fasal Bima. Mark a document item complete and show the checklist progress.
+### 0:45–1:20 | Ask only recorded follow-up questions
 
-**1:55–2:20 | Grounded assistant**
-Ask what documents a farmer may need. Show the cited source and explain that the assistant retrieves catalogue records first. If AI is offline, show the grounded catalogue fallback rather than an unsupported answer.
+Read or play the screening questions. Record a short answer in the selected language, review the transcript, and select the matching answer. For the second question choose **Not sure** to show that uncertainty stays visible and does not become an approval.
 
-**2:20–2:40 | Save without an account**
-Save a scheme and open Saved schemes. Show the document checklist progress, then explain that this data stays in the current browser and no login is required. Mention that the app does not ask for Aadhaar or bank details.
+### 1:20–1:45 | Prepare the document checklist
 
-**2:40–3:00 | Sources and close**
-Return to a scheme record and show its source status and official link. Close by stating that the next content milestone is source review for the remaining records and deployment validation.
+Show the record's required items. Mark a synthetic item as prepared and leave another unchecked. Explain that the checklist is stored in this browser only and that marking a box does not verify the document.
 
-## Recording outline
+### 1:45–2:25 | Create a mock case file
 
-1. Record one browser capture with the sequence above. Keep API logs and credentials off screen.
-2. Add captions for the Hindi and Telugu voice segments. Keep the source notice readable in the final frames.
-3. Use the following closing card: “BhashaSathi · English · हिंदी · తెలుగు · Confirm current rules with the official department.”
+Select **Create mock summary and readiness report**. Show the answered and unanswered questions, missing documents, source links, and recommended official next step. Copy the mock summary if useful.
+
+### 2:25–2:45 | Explain authority boundaries
+
+State that the report is preparation guidance only. BhashaSathi does not decide official eligibility, upload documents, or submit an application to a government portal.
+
+### 2:45–3:00 | Demonstrate a language and failure condition
+
+Switch between Telugu and Hindi, or leave an answer as **Not sure**. Show that the report keeps the missing information explicit and points the citizen to the official source.
 
 ## Demo limits to say aloud
 
-- Twelve catalogue records are present. Two have reviewed source dates, and ten are marked for review.
-- The checker covers only configured rules. Other schemes require official source confirmation.
-- Live chat, scheme translation, and voice transcription depend on a valid Groq key.
-- Production deployment and live Vercel-to-Render validation remain separate from local verification.
+- The guided PM-KISAN path uses the BhashaSathi scheme record. Confirm with the organiser that this is an accepted service journey and information pack before using it as the EY Techathon task.
+- The catalogue contains twelve records; two have reviewed source dates and ten still need review.
+- The checker only applies configured questions. It cannot confirm eligibility or authenticate documents.
+- Voice transcription depends on browser microphone permission and the configured Groq Whisper service.
+- The app does not submit forms to government systems.
+
+## Recording outline
+
+1. Capture one complete journey from a spoken need through the readiness report.
+2. Add captions for Hindi and Telugu voice segments and keep the source notice readable.
+3. Keep environment files, API logs, and credentials off screen.
+4. Close with: “BhashaSathi · English · हिंदी · తెలుగు · Your next step, with official sources.”
