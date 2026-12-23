@@ -104,4 +104,12 @@ The backend smoke suite uses an isolated temporary store and does not call Groq.
 
 ## Release readiness
 
-The Vercel frontend and Render API are deployed. The public API health endpoint, Vercel origin CORS, and English, Hindi, and Telugu chat responses were checked after deployment. Microphone permission and real-device speech performance still need a browser demo on the target devices. The [demo script](docs/demo-script.md) and [pitch outline](docs/pitch-deck-outline.md) are prepared; the final PPTX and recorded demo still need presentation and recording tools.
+The latest commit is pushed to `main`; GitHub reports a successful Vercel deployment. The remaining release checks are:
+
+| Check | Status |
+| --- | --- |
+| Render backend health for the latest commit | Unverified from this workspace |
+| Real-device voice accuracy with noise and language switching | Pending |
+| PM-KISAN journey approval by the organiser | Pending |
+
+The [demo script](docs/demo-script.md) and [pitch outline](docs/pitch-deck-outline.md) are prepared; the final PPTX and recorded demo still need presentation and recording tools.

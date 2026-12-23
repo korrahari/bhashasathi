@@ -45,4 +45,4 @@ flowchart TB
   Render -->|GROQ_API_KEY| Groq[Groq API]
 ```
 
-The live frontend is `https://bhashasathi.vercel.app` and its configured API is `https://bhashasathi-backend.onrender.com`. The live health, CORS origin, and multilingual chat routes were checked after deployment. Confirm the Render disk is persistent before relying on server-side feedback or catalogue overrides.
+The live frontend is `https://bhashasathi.vercel.app` and its configured API is `https://bhashasathi-backend.onrender.com`. GitHub reports a successful Vercel deployment for the latest commit. Render health for that commit has not been verified from this workspace. Confirm Render health, its `GROQ_API_KEY`, and persistent disk before relying on live transcription, feedback, or catalogue data.
