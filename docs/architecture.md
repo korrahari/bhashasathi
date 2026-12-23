@@ -1,0 +1,43 @@
+# BhashaSathi architecture
+
+## Request flow
+
+```mermaid
+flowchart LR
+  C[Citizen browser<br/>React + Vite] -->|HTTPS / REST| API[Express API]
+  C -->|Browser speech output| TTS[SpeechSynthesis]
+  API --> CAT[Scheme catalogue<br/>reviewed JS records]
+  API --> STORE[JSON data store<br/>atomic writes + backup]
+  API -->|When configured| GROQ[Groq chat and Whisper]
+  CAT --> SRC[Official scheme sources]
+  GROQ -->|Grounded answer and source links| API
+  API --> C
+```
+
+## Components
+
+- **Frontend:** React 19 and Vite provide discovery, search, Hindi and Telugu interface copy, voice recording, speech output, comparison, eligibility screening, document checklists, and saved schemes. No account or sign-in is needed.
+- **API:** Express validates requests, applies rate limits, selects relevant scheme records for chat, and serves catalogue, recommendation, screening, feedback, and AI routes.
+- **Catalogue:** `backend/data/schemes.js` is the source of the built-in records. Each record includes official links, a review status, and a review date where the source has been checked. The current catalogue has 12 records. Ten need a source review.
+- **Store:** Citizen saved schemes, checklist progress, recommendation preferences, and chat history stay in browser storage and do not sync between devices. Feedback and catalogue maintenance data live in a JSON file selected by `DATA_FILE`. Writes use a lock, atomic replacement, restrictive permissions, and a rolling backup. Production needs one backend instance and a persistent disk. Use a managed database before adding replicas.
+- **AI and voice:** Chat retrieves catalogue records before sending context to Groq. The API falls back to catalogue text if Groq is unavailable. Audio is uploaded to Express and sent to Groq Whisper when configured. Browser `SpeechSynthesis` reads answers aloud.
+- **Official links:** Scheme information stays linked to government sources. Final eligibility and current application requirements remain with the relevant department.
+
+## Trust and privacy boundaries
+
+1. The recommendation and screening logic uses stored attributes and scheme rules. It does not issue an official eligibility decision.
+2. The chat prompt limits answers to retrieved scheme records. Responses should link to official pages and say when a record needs review.
+3. The API rejects long identity or account number patterns in chat and feedback. The app does not request Aadhaar or bank account numbers.
+4. The Groq API key stays on the backend.
+
+## Deployment shape
+
+```mermaid
+flowchart TB
+  Browser[Citizen browser] -->|HTTPS| Vercel[Vercel static frontend]
+  Vercel -->|VITE_API_URL| Render[Render Express service]
+  Render --> Disk[Persistent disk<br/>DATA_FILE]
+  Render -->|GROQ_API_KEY| Groq[Groq API]
+```
+
+Set the exact Vercel origin in `CORS_ORIGINS`, a persistent disk path in `DATA_FILE`, and the Render origin in Vercel's `VITE_API_URL`. Configure the Groq key only in the backend host. The live deployment still needs an authenticated deployment and an end-to-end check against that hosted backend.

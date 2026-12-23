@@ -1,3 +1,6 @@
 node_modules/
 .env
+data/runtime.json
+data/runtime.json.bak
+data/runtime.json.*.tmp
 backend/.env

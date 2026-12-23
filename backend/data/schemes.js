@@ -158,4 +158,174 @@ const schemes = [
   },
 ];
 
+const reviewedOn = "2026-12-21";
+const metadata = {
+  "pm-kisan": {
+    department: "Department of Agriculture and Farmers Welfare",
+    beneficiaries: "Landholding farmer families with cultivable land recorded in their names, subject to exclusions.",
+    description: "Income support information for landholding farmer families.",
+    reviewStatus: "verified",
+    lastVerified: reviewedOn,
+    officialSources: [
+      {
+        label: "PM-KISAN official FAQs",
+        url: "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf",
+        checkedOn: reviewedOn,
+      },
+      {
+        label: "PM-KISAN official portal",
+        url: "https://pmkisan.gov.in/",
+        checkedOn: reviewedOn,
+      },
+    ],
+    eligibilityQuestions: [
+      { id: "cultivableLand", label: "Does your farmer family have cultivable land recorded in a family member’s name?", type: "yes-no-unknown" },
+      { id: "exclusionCategory", label: "Does any family member fall under an official PM-KISAN exclusion category?", type: "yes-no-unknown" },
+    ],
+    documentChecklist: [
+      { id: "land-record", label: "Land record details", mandatory: true, note: "The State or UT land records are used to identify the landholding family." },
+      { id: "identity", label: "Identity details required by the official registration process", mandatory: true },
+      { id: "bank", label: "Bank account details required by the official registration process", mandatory: true },
+    ],
+    matchTags: ["farmer", "agriculture", "rural"],
+  },
+  pmuy: {
+    department: "Ministry of Petroleum and Natural Gas",
+    beneficiaries: "Women aged 18 or above in eligible poor households without an existing household LPG connection.",
+    description: "Information about LPG connection support for eligible women and households.",
+    reviewStatus: "verified",
+    lastVerified: reviewedOn,
+    officialSources: [
+      {
+        label: "PMUY official eligibility and FAQ page",
+        url: "https://www.pmuy.gov.in/faq.html",
+        checkedOn: reviewedOn,
+      },
+      {
+        label: "PMUY official application guidance",
+        url: "https://pmuy.gov.in/Ujjwala2.html",
+        checkedOn: reviewedOn,
+      },
+    ],
+    eligibilityQuestions: [
+      { id: "adultWoman", label: "Are you an adult woman?", type: "yes-no-unknown" },
+      { id: "age18", label: "Are you at least 18 years old?", type: "yes-no-unknown" },
+      { id: "existingLpg", label: "Does anyone in your household already have an LPG connection?", type: "yes-no-unknown" },
+      { id: "poorHousehold", label: "Does your household meet the official poor-household criterion and declaration?", type: "yes-no-unknown" },
+    ],
+    documentChecklist: [
+      { id: "kyc", label: "KYC application form", mandatory: true },
+      { id: "family-proof", label: "Ration card or State document confirming family composition", mandatory: true },
+      { id: "identity-proof", label: "Applicant and listed adult family member identity documents", mandatory: true },
+      { id: "address-proof", label: "Address proof if the current address differs from the identity document", mandatory: false },
+      { id: "bank-proof", label: "Bank account details", mandatory: true },
+      { id: "deprivation-declaration", label: "Poor-household deprivation declaration", mandatory: true },
+    ],
+    matchTags: ["women", "family", "lpg", "rural"],
+  },
+  pmjay: {
+    department: "National Health Authority, Ministry of Health and Family Welfare",
+    beneficiaries: "Households listed in the official PM-JAY beneficiary database.",
+    description: "Information about publicly funded hospital care for eligible households.",
+    reviewStatus: "needs-review",
+    matchTags: ["health", "healthcare", "family"],
+  },
+  "pmay-u": {
+    department: "Ministry of Housing and Urban Affairs",
+    beneficiaries: "Urban households meeting the applicable PMAY-Urban component criteria.",
+    description: "Housing assistance information for eligible urban households.",
+    reviewStatus: "needs-review",
+    matchTags: ["housing", "urban", "family"],
+  },
+  "pmay-g": {
+    department: "Ministry of Rural Development",
+    beneficiaries: "Rural households selected under the applicable official programme criteria.",
+    description: "Rural housing assistance information.",
+    reviewStatus: "needs-review",
+    matchTags: ["housing", "rural", "family"],
+  },
+  nsp: {
+    department: "Department of Higher Education and participating Ministries",
+    beneficiaries: "Students meeting the rules of an individual scholarship listed on the portal.",
+    description: "A portal to find and apply for participating government scholarships.",
+    reviewStatus: "needs-review",
+    matchTags: ["student", "education", "scholarship"],
+  },
+  "pm-jdy": {
+    department: "Department of Financial Services, Ministry of Finance",
+    beneficiaries: "People seeking access to basic banking services under participating bank rules.",
+    description: "Basic banking access and financial inclusion information.",
+    reviewStatus: "needs-review",
+    matchTags: ["banking", "financial inclusion", "family"],
+  },
+  pmfby: {
+    department: "Department of Agriculture and Farmers Welfare",
+    beneficiaries: "Farmers growing notified crops in notified areas, subject to current conditions.",
+    description: "Crop insurance information for notified crops and areas.",
+    reviewStatus: "needs-review",
+    matchTags: ["farmer", "agriculture", "crop", "insurance"],
+  },
+  "pm-svanidhi": {
+    department: "Ministry of Housing and Urban Affairs",
+    beneficiaries: "Street vendors meeting the current scheme and verification requirements.",
+    description: "Working-capital loan information for eligible street vendors.",
+    reviewStatus: "needs-review",
+    matchTags: ["vendor", "business", "employment", "urban"],
+  },
+  "pm-vishwakarma": {
+    department: "Ministry of Micro, Small and Medium Enterprises",
+    beneficiaries: "Artisans and craftspeople working in notified traditional trades.",
+    description: "Skill and livelihood assistance information for eligible craftspeople.",
+    reviewStatus: "needs-review",
+    matchTags: ["artisan", "craft", "employment", "business"],
+  },
+  "pm-surya-ghar": {
+    department: "Ministry of New and Renewable Energy",
+    beneficiaries: "Residential electricity consumers who meet current scheme and technical conditions.",
+    description: "Rooftop solar application and assistance information for households.",
+    reviewStatus: "needs-review",
+    matchTags: ["energy", "solar", "household"],
+  },
+  "pm-kisan-mandhan": {
+    department: "Ministry of Labour and Employment",
+    beneficiaries: "Small and marginal farmers who meet the scheme's current age and landholding rules.",
+    description: "Voluntary contributory pension scheme information for eligible farmers.",
+    reviewStatus: "needs-review",
+    matchTags: ["farmer", "agriculture", "pension", "senior"],
+  },
+};
+
+for (const scheme of schemes) {
+  const extra = metadata[scheme.id] || {};
+  Object.assign(scheme, {
+    ...extra,
+    officialSources:
+      extra.officialSources || [
+        {
+          label: "Official scheme portal",
+          url: scheme.officialWebsite,
+          checkedOn: null,
+        },
+      ],
+    lastVerified: extra.lastVerified || null,
+    reviewStatus: extra.reviewStatus || "needs-review",
+    matchTags: extra.matchTags || [],
+    documentChecklist:
+      extra.documentChecklist || [
+        {
+          id: "official-list",
+          label: "Check the official portal for the current document list",
+          mandatory: null,
+        },
+      ],
+    eligibilityQuestions: extra.eligibilityQuestions || [],
+    applicationSteps: [
+      "Open the official scheme portal or contact the listed implementing authority.",
+      "Review the current eligibility and document requirements there.",
+      "Apply through the official channel and keep the application reference provided by the authority.",
+    ],
+    updatedAt: extra.lastVerified || null,
+  });
+}
+
 module.exports = schemes;
