@@ -75,6 +75,11 @@ async function main() {
     assert.equal(chat.response.status, 200);
     assert.equal(chat.data.mode, "database-fallback");
     assert.ok(chat.data.sources.some((source) => source.url.includes("pmkisan.gov.in")));
+    const unsupportedChat = await request("/api/chat", { method: "POST", body: { message: "What is the capital of Estonia?", language: "English" } });
+    assert.equal(unsupportedChat.response.status, 200);
+    assert.equal(unsupportedChat.data.unsupported, true);
+    assert.deepEqual(unsupportedChat.data.schemeIds, []);
+    assert.match(unsupportedChat.data.answer, /does not match a reviewed record/i);
     const privateNumberChat = await request("/api/chat", { method: "POST", body: { message: "My number is 123456789012" } });
     assert.equal(privateNumberChat.response.status, 400);
     const privateIndicNumberChat = await request("/api/chat", { method: "POST", body: { message: "मेरा नंबर १२३४५६७८९०१२ है" } });

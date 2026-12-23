@@ -34,9 +34,9 @@ Select **Create mock summary and readiness report**. Show the answered and unans
 
 State that the report is preparation guidance only. BhashaSathi does not decide official eligibility, upload documents, or submit an application to a government portal.
 
-### 2:45–3:00 | Demonstrate a language and failure condition
+### 2:45–3:00 | Demonstrate referral on an unsupported request
 
-Switch between Telugu and Hindi, or leave an answer as **Not sure**. Show that the report keeps the missing information explicit and points the citizen to the official source.
+Ask about a service outside the catalogue. Show that BhashaSathi says it cannot provide verified guidance, then offers myScheme search and contact links. Explain that myScheme support handles platform or missing-listing issues; the relevant department handles scheme-specific eligibility and applications. Run language switching as a separate test case.
 
 ## Demo limits to say aloud
 

@@ -160,6 +160,11 @@
 .voice-first-button { min-width: 118px; }
 .message-journey-actions { display: grid; justify-items: start; gap: 8px; margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(25,76,56,.12); }
 .message-journey-actions > span { color: var(--green-900); font-size: 12px; font-weight: 750; }
+.referral-panel { margin-top: 12px; padding: 14px; border: 1px solid #cbded1; border-radius: 10px; background: white; }
+.referral-panel h3 { margin: 0; color: var(--green-950); font-size: 15px; }
+.referral-panel p { margin: 8px 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.referral-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.referral-actions a { display: inline-flex; align-items: center; min-height: 36px; padding: 7px 10px; border-radius: 7px; font-size: 11px; line-height: 1.35; text-decoration: none; }
 .journey-panel { scroll-margin-top: 18px; margin-top: 18px; padding: 22px; border: 1px solid #cbded1; border-radius: 15px; background: white; box-shadow: var(--shadow); }
 .journey-panel-header { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
 .journey-panel-header h2 { margin: 0; color: var(--green-950); font-size: 24px; line-height: 1.2; }

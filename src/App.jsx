@@ -115,6 +115,8 @@ const JOURNEY_COPY = {
   English: {
     eyebrow: "VOICE-FIRST SERVICE JOURNEY", start: "Prepare for this service", title: "Guided service preparation",
     welcome: "Speak your need or type it. When a scheme record matches, you can answer its recorded follow-up questions.",
+    referralTitle: "Need help beyond BhashaSathi?", referralText: "This request is outside our reviewed catalogue. Search myScheme for other government schemes. Its support team can help with the myScheme platform or a missing listing; it does not decide scheme eligibility.",
+    searchMyScheme: "Search schemes on myScheme", emailMyScheme: "Email myScheme support", callMyScheme: "Call myScheme support · +91 11 2430 3714", contactSource: "Official myScheme contact page", departmentHelp: "For application or eligibility questions, contact the department through its official scheme page.", nationalPortal: "National Portal of India",
     intro: "Answer only the recorded screening questions. Do not enter identity or bank numbers.", questions: "Follow-up questions",
     documents: "Personal document checklist", required: "Required in this scheme record", conditional: "Conditional in this scheme record",
     confirm: "Confirm with the authority", selfReported: "Checklist marks are self-reported. No documents are uploaded or verified.",
@@ -132,6 +134,8 @@ const JOURNEY_COPY = {
   Hindi: {
     eyebrow: "आवाज़ से सेवा यात्रा", start: "इस सेवा की तैयारी करें", title: "मार्गदर्शित सेवा तैयारी",
     welcome: "अपनी ज़रूरत बोलें या लिखें। योजना रिकॉर्ड मिलने पर उसके जाँच प्रश्नों के उत्तर दें।",
+    referralTitle: "भाषासाथी से आगे मदद चाहिए?", referralText: "यह अनुरोध हमारी समीक्षा की गई सूची में नहीं है। दूसरी सरकारी योजनाएँ myScheme पर खोजें। उसकी सहायता टीम myScheme मंच या छूटी हुई योजना की जानकारी में मदद कर सकती है; पात्रता का निर्णय नहीं देती।",
+    searchMyScheme: "myScheme पर योजनाएँ खोजें", emailMyScheme: "myScheme सहायता को ईमेल करें", callMyScheme: "myScheme सहायता को कॉल करें · +91 11 2430 3714", contactSource: "myScheme का आधिकारिक संपर्क पेज", departmentHelp: "आवेदन या पात्रता के लिए योजना के आधिकारिक पेज पर दिए विभाग से संपर्क करें।", nationalPortal: "भारत का राष्ट्रीय पोर्टल",
     intro: "केवल रिकॉर्ड किए गए जाँच प्रश्नों के उत्तर दें। पहचान या बैंक नंबर न लिखें।", questions: "आगे के प्रश्न",
     documents: "व्यक्तिगत दस्तावेज़ सूची", required: "इस योजना रिकॉर्ड में आवश्यक", conditional: "इस रिकॉर्ड में शर्तों के अनुसार",
     confirm: "विभाग से पुष्टि करें", selfReported: "सूची पर निशान आपकी जानकारी पर आधारित हैं। दस्तावेज़ अपलोड या सत्यापित नहीं होते।",
@@ -149,6 +153,8 @@ const JOURNEY_COPY = {
   Telugu: {
     eyebrow: "వాయిస్ ద్వారా సేవా ప్రయాణం", start: "ఈ సేవకు సిద్ధం కావాలి", title: "మార్గదర్శిత సేవా సిద్ధత",
     welcome: "మీ అవసరాన్ని మాట్లాడండి లేదా టైప్ చేయండి. పథక రికార్డు దొరికితే దాని తనిఖీ ప్రశ్నలకు సమాధానం ఇవ్వండి.",
+    referralTitle: "భాషాసాథికి మించిన సహాయం కావాలా?", referralText: "ఈ అభ్యర్థన మా సమీక్షించిన జాబితాలో లేదు. ఇతర ప్రభుత్వ పథకాలను mySchemeలో వెతకండి. myScheme వేదిక సహాయం లేదా జాబితాలో లేని పథకాన్ని తెలియజేయడంలో దాని సహాయ బృందం తోడ్పడుతుంది; అర్హతను నిర్ణయించదు.",
+    searchMyScheme: "mySchemeలో పథకాలను వెతకండి", emailMyScheme: "myScheme సహాయానికి ఇమెయిల్ చేయండి", callMyScheme: "myScheme సహాయానికి కాల్ చేయండి · +91 11 2430 3714", contactSource: "myScheme అధికారిక సంప్రదింపు పేజీ", departmentHelp: "దరఖాస్తు లేదా అర్హత ప్రశ్నలకు సంబంధిత పథకం అధికారిక పేజీలోని శాఖను సంప్రదించండి.", nationalPortal: "భారత జాతీయ పోర్టల్",
     intro: "రికార్డులో ఉన్న తనిఖీ ప్రశ్నలకు మాత్రమే సమాధానం ఇవ్వండి. గుర్తింపు లేదా బ్యాంకు నంబర్లు ఇవ్వకండి.", questions: "తదుపరి ప్రశ్నలు",
     documents: "వ్యక్తిగత పత్రాల జాబితా", required: "ఈ పథక రికార్డులో అవసరం", conditional: "ఈ రికార్డులో షరతులతో",
     confirm: "సంబంధిత అధికారితో నిర్ధారించండి", selfReported: "ఈ గుర్తులు మీ స్వీయ ప్రకటన మాత్రమే. పత్రాలు అప్‌లోడ్ లేదా ధృవీకరణ కావు.",
@@ -382,7 +388,7 @@ function App() {
     setNotice("");
     try {
       const data = await api("/api/chat", { method: "POST", body: JSON.stringify({ message, language, history: chatMessages.slice(-6) }) });
-      setChatMessages([...nextMessages, { role: "assistant", text: data.answer, sources: data.sources || [], schemeIds: data.schemeIds || [], mode: data.mode }]);
+      setChatMessages([...nextMessages, { role: "assistant", text: data.answer, sources: data.sources || [], schemeIds: data.schemeIds || [], unsupported: data.unsupported === true, mode: data.mode }]);
     } catch (requestError) {
       setNotice(requestError.message);
       setChatMessages(nextMessages);
@@ -579,7 +585,7 @@ function App() {
 
         {view === "saved" && <section className="workspace"><SectionTitle eyebrow={t.savedSchemes.toLocaleUpperCase()} title={t.savedSchemes} description={t.localOnly} />{savedSchemes.length ? <div className="scheme-grid">{savedSchemes.map((scheme) => <SchemeCard key={scheme.id} scheme={scheme} t={t} language={language} isSaved onView={() => setSelectedScheme(scheme)} onSave={() => saveScheme(scheme)} />)}</div> : <div className="empty-state"><p>{t.none}</p><button className="button-primary" onClick={() => setView("discover")}>{t.discover}</button></div>}</section>}
 
-        {view === "assistant" && <section className="workspace chat-workspace"><SectionTitle eyebrow={JOURNEY_COPY[language].eyebrow} title={t.assistant} description={t.actionAssistant} /><div className="chat-container"><div className="chat-heading"><span className="assistant-avatar" aria-hidden="true">✦</span><div><h2>BhashaSathi</h2><p>{t.languageResponse}: {language}</p></div></div><div className="chat-messages" aria-live="polite">{chatMessages.length === 0 && <div className="chat-welcome"><h3>Namaste! నమస్కారం!</h3><p>{JOURNEY_COPY[language].welcome}</p><div className="prompt-chips">{["I am a farmer in Telangana. Help me understand the PM-KISAN service.", "What do I need to prepare before applying for PM Ujjwala?", "I need help with a government scheme. Ask only what you need."].map((prompt) => <button key={prompt} onClick={() => setChatInput(prompt)}>{prompt}</button>)}</div></div>}{chatMessages.map((message, index) => <article className={`chat-message ${message.role}`} key={`${index}-${message.role}`}><strong>{message.role === "user" ? t.you : "BhashaSathi"}</strong><div className="chat-response"><ReactMarkdown remarkPlugins={[remarkGfm]}>{message.text}</ReactMarkdown></div>{message.role === "assistant" && <>{Array.isArray(message.schemeIds) && message.schemeIds.length > 0 && <div className="message-journey-actions"><span>{JOURNEY_COPY[language].nextAction}</span>{message.schemeIds.slice(0, 3).map((schemeId) => { const match = schemes.find((scheme) => scheme.id === schemeId); return match ? <button type="button" className="button-secondary" key={schemeId} onClick={() => setJourneySchemeId(schemeId)}>{JOURNEY_COPY[language].start}: {match.name}</button> : null; })}</div>}<div className="message-tools"><button type="button" className="button-quiet" onClick={() => speaking === index ? stopSpeaking() : speak(message.text, index)}>{speaking === index ? `⏹ ${t.speaking}` : `🔊 ${t.listen}`}</button>{message.mode === "database-fallback" && <span className="fallback-label">{t.aiUnavailable}</span>}<button className="button-quiet" onClick={() => { setFeedback({ type: "helpful", message: "This answer was helpful." }); setNotice(t.helpful); }}>{t.helpful}</button><button className="button-quiet" onClick={() => setFeedback({ type: "incorrect-information", message: "" })}>{t.incorrect}</button></div></>}</article>)}{chatLoading && <div className="chat-message assistant"><p>{t.thinking}</p></div>}</div>{voiceError && <p className="field-error" role="alert">{voiceError}</p>}<form className="chat-input-area" onSubmit={sendChat}><label className="sr-only" htmlFor="chat-input">{t.askPlaceholder}</label><input id="chat-input" value={chatInput} onChange={(event) => setChatInput(event.target.value)} placeholder={t.askPlaceholder} disabled={chatLoading || transcribing} /><button type="button" className="button-primary voice-first-button" onClick={() => listening ? stopRecording() : startRecording()} disabled={chatLoading || transcribing}>{listening ? `⏹ ${t.stop}` : `🎙 ${t.mic}`}</button><button type="submit" className="button-secondary" disabled={chatLoading || transcribing || !chatInput.trim()}>{transcribing ? t.transcribing : t.send}</button></form><p className="voice-privacy-note">{t.speechNotice}</p>{transcribing && <p className="loading-line">{t.transcribing}</p>}</div>{journeyScheme && <ServiceJourney key={journeyScheme.id} scheme={journeyScheme} language={language} onClose={() => setJourneySchemeId("")} />}<FeedbackForm feedback={feedback} setFeedback={setFeedback} onSubmit={submitFeedback} t={t} /></section>}
+        {view === "assistant" && <section className="workspace chat-workspace"><SectionTitle eyebrow={JOURNEY_COPY[language].eyebrow} title={t.assistant} description={t.actionAssistant} /><div className="chat-container"><div className="chat-heading"><span className="assistant-avatar" aria-hidden="true">✦</span><div><h2>BhashaSathi</h2><p>{t.languageResponse}: {language}</p></div></div><div className="chat-messages" aria-live="polite">{chatMessages.length === 0 && <div className="chat-welcome"><h3>Namaste! నమస్కారం!</h3><p>{JOURNEY_COPY[language].welcome}</p><div className="prompt-chips">{["I am a farmer in Telangana. Help me understand the PM-KISAN service.", "What do I need to prepare before applying for PM Ujjwala?", "I need help with a government scheme. Ask only what you need."].map((prompt) => <button key={prompt} onClick={() => setChatInput(prompt)}>{prompt}</button>)}</div></div>}{chatMessages.map((message, index) => <article className={`chat-message ${message.role}`} key={`${index}-${message.role}`}><strong>{message.role === "user" ? t.you : "BhashaSathi"}</strong><div className="chat-response"><ReactMarkdown remarkPlugins={[remarkGfm]}>{message.text}</ReactMarkdown></div>{message.role === "assistant" && <>{Array.isArray(message.schemeIds) && message.schemeIds.length > 0 && <div className="message-journey-actions"><span>{JOURNEY_COPY[language].nextAction}</span>{message.schemeIds.slice(0, 3).map((schemeId) => { const match = schemes.find((scheme) => scheme.id === schemeId); return match ? <button type="button" className="button-secondary" key={schemeId} onClick={() => setJourneySchemeId(schemeId)}>{JOURNEY_COPY[language].start}: {match.name}</button> : null; })}</div>}<div className="message-tools"><button type="button" className="button-quiet" onClick={() => speaking === index ? stopSpeaking() : speak(message.text, index)}>{speaking === index ? `⏹ ${t.speaking}` : `🔊 ${t.listen}`}</button>{message.mode === "database-fallback" && <span className="fallback-label">{t.aiUnavailable}</span>}<button className="button-quiet" onClick={() => { setFeedback({ type: "helpful", message: "This answer was helpful." }); setNotice(t.helpful); }}>{t.helpful}</button><button className="button-quiet" onClick={() => setFeedback({ type: "incorrect-information", message: "" })}>{t.incorrect}</button></div>{message.unsupported && <UnsupportedReferral language={language} />}</>}</article>)}{chatLoading && <div className="chat-message assistant"><p>{t.thinking}</p></div>}</div>{voiceError && <p className="field-error" role="alert">{voiceError}</p>}<form className="chat-input-area" onSubmit={sendChat}><label className="sr-only" htmlFor="chat-input">{t.askPlaceholder}</label><input id="chat-input" value={chatInput} onChange={(event) => setChatInput(event.target.value)} placeholder={t.askPlaceholder} disabled={chatLoading || transcribing} /><button type="button" className="button-primary voice-first-button" onClick={() => listening ? stopRecording() : startRecording()} disabled={chatLoading || transcribing}>{listening ? `⏹ ${t.stop}` : `🎙 ${t.mic}`}</button><button type="submit" className="button-secondary" disabled={chatLoading || transcribing || !chatInput.trim()}>{transcribing ? t.transcribing : t.send}</button></form><p className="voice-privacy-note">{t.speechNotice}</p>{transcribing && <p className="loading-line">{t.transcribing}</p>}</div>{journeyScheme && <ServiceJourney key={journeyScheme.id} scheme={journeyScheme} language={language} onClose={() => setJourneySchemeId("")} />}<FeedbackForm feedback={feedback} setFeedback={setFeedback} onSubmit={submitFeedback} t={t} /></section>}
 
 
 
@@ -855,6 +861,22 @@ function ServiceJourney({ scheme, language, onClose }) {
       </div>
     </div>}
   </section>;
+}
+
+function UnsupportedReferral({ language }) {
+  const copy = JOURNEY_COPY[language] || JOURNEY_COPY.English;
+  return <aside className="referral-panel" aria-label={copy.referralTitle}>
+    <h3>{copy.referralTitle}</h3>
+    <p>{copy.referralText}</p>
+    <p>{copy.departmentHelp}</p>
+    <div className="referral-actions">
+      <a className="button-secondary" href="https://www.myscheme.gov.in/search" target="_blank" rel="noreferrer">{copy.searchMyScheme} ↗</a>
+      <a className="button-secondary" href="mailto:support-myscheme@digitalindia.gov.in">{copy.emailMyScheme}</a>
+      <a className="button-secondary" href="tel:+911124303714">{copy.callMyScheme}</a>
+      <a className="button-quiet" href="https://www.myscheme.gov.in/social-connect" target="_blank" rel="noreferrer">{copy.contactSource} ↗</a>
+      <a className="button-quiet" href="https://www.india.gov.in/" target="_blank" rel="noreferrer">{copy.nationalPortal} ↗</a>
+    </div>
+  </aside>;
 }
 
 function tText(language, key) {

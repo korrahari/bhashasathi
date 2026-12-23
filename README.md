@@ -13,6 +13,7 @@ The catalogue is intentionally limited. It does not claim to contain every centr
 - Scheme comparison, document checklist, feedback reporting, and source-link reporting.
 - English, Hindi, and Telugu interface. Chat and voice use the selected language.
 - Voice-first service journey: a citizen speaks or types a need, gets source-backed guidance, answers recorded follow-up questions by voice or choice, prepares a personal document checklist, and creates a mock application summary and readiness report.
+- Unsupported requests now receive an explicit official referral: myScheme discovery, myScheme platform support email/phone, and the Government of India portal. The support contact is labelled as platform help, not scheme eligibility support.
 - Chat retrieval from the local catalogue. Follow-up questions reuse recent user context. When Groq is unavailable, the API returns a database-grounded fallback with official links.
 - Guided preparation uses the configured screening rules and document records. Readiness is a preparation aid, not an official eligibility decision; no application is sent to a government portal.
 - No sign-in or account is needed. Saved schemes, basic recommendation preferences, checklist progress, and chat history stay in this browser.

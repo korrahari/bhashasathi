@@ -206,19 +206,19 @@ function collectOfficialSources(matched) {
 }
 
 function databaseFallback(language, matched) {
+  if (!matched.length) {
+    const noData = {
+      English: "I cannot give verified scheme guidance for this request because it does not match a reviewed record in the BhashaSathi catalogue.",
+      Hindi: "इस अनुरोध के लिए सत्यापित योजना मार्गदर्शन उपलब्ध नहीं है, क्योंकि भाषासाथी की सूची में इससे मेल खाता समीक्षा किया हुआ रिकॉर्ड नहीं मिला।",
+      Telugu: "ఈ అభ్యర్థనకు ధృవీకరించిన పథక మార్గదర్శకం ఇవ్వలేను. భాషాసాథి జాబితాలో దీనికి సరిపోయే సమీక్షించిన రికార్డు లేదు.",
+    }[language];
+    return noData;
+  }
   const lead = {
     English: "The AI service is unavailable, so this answer uses the local scheme records.",
     Hindi: "AI सेवा अभी उपलब्ध नहीं है। यह उत्तर स्थानीय योजना रिकॉर्ड पर आधारित है।",
     Telugu: "AI సేవ ప్రస్తుతం అందుబాటులో లేదు. ఈ సమాధానం స్థానిక పథక రికార్డులపై ఆధారపడింది.",
   }[language];
-  if (!matched.length) {
-    const noData = {
-      English: "The local database does not contain a verified record for that scheme yet. Please check the official government portal.",
-      Hindi: "स्थानीय डेटाबेस में अभी इस योजना का सत्यापित रिकॉर्ड नहीं है। कृपया आधिकारिक सरकारी पोर्टल देखें।",
-      Telugu: "స్థానిక డేటాబేస్‌లో ఈ పథకానికి ధృవీకరించిన సమాచారం ఇంకా లేదు. అధికారిక ప్రభుత్వ పోర్టల్‌ను చూడండి.",
-    }[language];
-    return `${lead}\n\n${noData}`;
-  }
   const intro = {
     English: "Relevant records:",
     Hindi: "संबंधित रिकॉर्ड:",
@@ -492,7 +492,7 @@ app.post("/api/chat", rateLimit({ limit: 20, windowMs: 60_000, message: "Too man
       : retrieveSchemes(`${priorUserContext} ${message}`, catalog);
   if (!retrieved.length) {
     const answer = databaseFallback(selectedLanguage, []);
-    return res.json({ success: true, answer, sources: [], schemeFound: false, mode: "database-fallback" });
+    return res.json({ success: true, answer, sources: [], schemeFound: false, schemeIds: [], unsupported: true, mode: "unsupported" });
   }
   let answer = databaseFallback(selectedLanguage, retrieved);
   let mode = "database-fallback";

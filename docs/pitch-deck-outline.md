@@ -20,7 +20,7 @@ Users can speak the initial need and each follow-up answer in English, Hindi, or
 
 ## 5. Evidence and uncertainty
 
-Each answer is grounded in a scheme record and links to official sources. Unknown answers and unchecked documents remain visible in the report. The assistant does not invent missing rules or claim official eligibility.
+Each answer is grounded in a scheme record and links to official sources. Unknown answers and unchecked documents remain visible in the report. Unsupported requests get a clear referral to myScheme discovery and support. The assistant does not invent missing rules or claim official eligibility.
 
 ## 6. The mock service-readiness file
 

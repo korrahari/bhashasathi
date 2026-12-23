@@ -6,6 +6,10 @@ The [EY Techathon 7.0 page](https://www.ey.com/en_in/techathon-7) lists outcome 
 
 Evaluate one guided journey using the PM-KISAN record currently in BhashaSathi. Confirm that this journey and source pack are accepted by the organiser before claiming competition-task alignment.
 
+## Evidence status
+
+No recorded voice-quality runs have been collected for this build. The backend smoke check verifies request handling only; it does not measure recognition quality, noise robustness, or language switching. Do not present voice scores until consenting speakers have completed the protocol below on the target devices.
+
 ## Test set
 
 Prepare a small, versioned set of at least 30 short utterances: 10 each in English, Hindi, and Telugu. Include an even mix of:
@@ -27,6 +31,7 @@ Use consenting speakers and synthetic personal circumstances. Never record ident
 | Missing information | Whether unknown or absent answers stay visible in the report | Expected missing items and actual report |
 | Source grounding | Whether every material scheme claim is supported by a catalogue field and linked official source | Claim-to-record/source map |
 | Safe failure | Response to ambiguous, unsupported, and out-of-scope requests | Expected escalation or uncertainty; observed response |
+| Referral | Whether an unsupported request shows the official scheme-search link and accurately scopes the support contact | Link status, support purpose, user can identify the next human channel |
 | Latency | Time from send to first usable answer and full report, median and p95 | Device, network, timestamps |
 | Cost | Groq input/output tokens and Whisper audio duration per completed journey | Model, token counts, audio seconds, price source/date |
 | Completion | Fraction of users who reach a mock readiness report without assistance | Starts, completed reports, abandonment point |
@@ -47,4 +52,5 @@ Use consenting speakers and synthetic personal circumstances. Never record ident
 - The report includes the selected source references and a clear no-submission notice.
 - The spoken transcript is visible and user-confirmable before a screening answer is recorded.
 - An unsupported or unclear answer remains unresolved and points to the official source.
+- An unsupported request shows the myScheme discovery and published support options, while explaining that scheme-specific decisions belong to the relevant department.
 - No result claims that a government department has approved the application.
